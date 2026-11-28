@@ -220,7 +220,24 @@ class Runtime:
                     self._inline_stop.wait(2.0)
             beat("STOPPED")
 
-        self._inline_thread = threading.Thread(target=loop, name="tg-inline-worker", daemon=True)
+        def loop_with_cleanup() -> None:
+            try:
+                loop()
+            finally:
+                # RUN-020：Worker 线程退出时关闭本线程浏览器，避免常驻子进程泄漏
+                # （inline worker 的浏览器在线程本地，主线程的 close 覆盖不到）。
+                try:
+                    from traceguard_execution.browser.manager import (
+                        close_current_thread_browser,
+                    )
+
+                    close_current_thread_browser()
+                except Exception:  # noqa: BLE001 - 收尾失败不得影响停止流程
+                    pass
+
+        self._inline_thread = threading.Thread(
+            target=loop_with_cleanup, name="tg-inline-worker", daemon=True
+        )
         self._inline_thread.start()
         logger.info("inline_worker_started", worker=self.worker_id)
 

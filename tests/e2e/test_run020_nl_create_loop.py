@@ -25,6 +25,14 @@ def _in_thread(fn: Any, *args: Any, **kwargs: Any) -> Any:
             box["result"] = fn(*args, **kwargs)
         except BaseException as exc:  # noqa: BLE001
             box["error"] = exc
+        finally:
+            # 浏览器在线程本地：线程结束前必须关闭，否则 Chromium 子进程泄漏会拖垮后续测试。
+            try:
+                from traceguard_execution.browser.manager import close_current_thread_browser
+
+                close_current_thread_browser()
+            except Exception:  # noqa: BLE001
+                pass
 
     thread = threading.Thread(target=runner, name="run020-create-executor")
     thread.start()

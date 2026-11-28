@@ -351,49 +351,58 @@ class NLCompilerService:
             raise AppError(ErrorCode.NOT_FOUND, "testcase version not found")
         runs: list[dict[str, Any]] = []
         reasons: list[str] = []
-        for idx in range(max(1, repeats)):
-            try:
-                task = self.rt.tasks.create_task(
-                    testcase_id,
-                    f"nlverify-{testcase_id}-{idx}",
-                    testcase_version_id=f"{testcase_id}@{version}",
-                    mode="sandbox",
-                    workspace_id=version_doc.get("workspace_id", "default"),
+        try:
+            for idx in range(max(1, repeats)):
+                try:
+                    task = self.rt.tasks.create_task(
+                        testcase_id,
+                        f"nlverify-{testcase_id}-{idx}",
+                        testcase_version_id=f"{testcase_id}@{version}",
+                        mode="sandbox",
+                        workspace_id=version_doc.get("workspace_id", "default"),
+                    )
+                    run = self.rt.tasks.create_run(task["task_id"], f"{testcase_id}@{version}")
+                except AppError as exc:
+                    reasons.append(f"RUN_CREATE_FAILED: {exc.message}")
+                    break
+                try:
+                    self.rt.execute_run(run["run_id"])
+                except Exception as exc:  # noqa: BLE001 - 浏览器不可用必须显式记录
+                    logger.warning("nl_compile_verify_execute_failed", error=str(exc)[:200])
+                    reasons.append(f"EXECUTION_FAILED: {type(exc).__name__}")
+                    runs.append({"run_id": run["run_id"], "execution_status": "FAILED"})
+                    continue
+                settled = self.rt.wait_for_run(run["run_id"], timeout_s=wait_timeout_s)
+                report = settled.get("report") or {}
+                failed_steps = [
+                    {
+                        "step_id": s.get("step_id"),
+                        "status": s.get("status"),
+                        "error": str(s.get("error") or "")[:200],
+                    }
+                    for s in report.get("steps") or []
+                    if s.get("status") in {"FAILED", "TIMED_OUT", "BLOCKED"}
+                ]
+                runs.append(
+                    {
+                        "run_id": run["run_id"],
+                        "execution_status": settled.get("execution_status"),
+                        "test_verdict": settled.get("test_verdict"),
+                        "failed_steps": failed_steps,
+                    }
                 )
-                run = self.rt.tasks.create_run(task["task_id"], f"{testcase_id}@{version}")
-            except AppError as exc:
-                reasons.append(f"RUN_CREATE_FAILED: {exc.message}")
-                break
+                if settled.get("execution_status") != "COMPLETED":
+                    reasons.append(f"RUN_NOT_COMPLETED: {settled.get('execution_status')}")
+                if failed_steps:
+                    reasons.append(f"STEP_FAILED: {failed_steps[0]['step_id']}")
+        finally:
+            # 预检可能跑在 API 线程池线程：结束时关闭该线程浏览器，避免常驻进程累积。
             try:
-                self.rt.execute_run(run["run_id"])
-            except Exception as exc:  # noqa: BLE001 - 浏览器不可用必须显式记录
-                logger.warning("nl_compile_verify_execute_failed", error=str(exc)[:200])
-                reasons.append(f"EXECUTION_FAILED: {type(exc).__name__}")
-                runs.append({"run_id": run["run_id"], "execution_status": "FAILED"})
-                continue
-            settled = self.rt.wait_for_run(run["run_id"], timeout_s=wait_timeout_s)
-            report = settled.get("report") or {}
-            failed_steps = [
-                {
-                    "step_id": s.get("step_id"),
-                    "status": s.get("status"),
-                    "error": str(s.get("error") or "")[:200],
-                }
-                for s in report.get("steps") or []
-                if s.get("status") in {"FAILED", "TIMED_OUT", "BLOCKED"}
-            ]
-            runs.append(
-                {
-                    "run_id": run["run_id"],
-                    "execution_status": settled.get("execution_status"),
-                    "test_verdict": settled.get("test_verdict"),
-                    "failed_steps": failed_steps,
-                }
-            )
-            if settled.get("execution_status") != "COMPLETED":
-                reasons.append(f"RUN_NOT_COMPLETED: {settled.get('execution_status')}")
-            if failed_steps:
-                reasons.append(f"STEP_FAILED: {failed_steps[0]['step_id']}")
+                from traceguard_execution.browser.manager import close_current_thread_browser
+
+                close_current_thread_browser()
+            except Exception:  # noqa: BLE001 - 收尾失败不得改变可执行性结论
+                pass
         executable = not reasons and len(runs) == max(1, repeats)
         return {
             "executable": "true" if executable else "false",
