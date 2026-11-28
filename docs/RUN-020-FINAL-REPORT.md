@@ -193,7 +193,7 @@ SQLite 与 PostgreSQL 共用 DDL；本轮本地只验证 SQLite，PG16 由 CI Ni
 
 | 范围 | 结果 |
 |---|---|
-| 全量 `pytest -q` | **1320 passed / 16 skipped / 0 failed**（462s）；16 skip 全部为 PG 专项（无 `TG_TEST_POSTGRES_URL`） |
+| 全量 `pytest -q` | **1321 passed / 16 skipped / 0 failed**（497s）；16 skip 全部为 PG 专项（无 `TG_TEST_POSTGRES_URL`） |
 | 新增测试 | 176 项（AI Runtime 56 / 编译器 38 / 诊断 15 / 修复 35 / Benchmark 12 / API 与审计 13 / E2E 1 / 安全 7） |
 | 既有回归 | 1144 项基线全部通过（诊断/编译/修复/执行/权限/前端契约零回归） |
 | `ruff check` | PASS（320 files） |

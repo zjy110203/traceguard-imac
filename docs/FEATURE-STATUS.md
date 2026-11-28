@@ -516,7 +516,7 @@
 | 真实 LLM 编译臂 | **VERIFIED（负结果）** | 46 调用 / $0.006711；step 0.9014 **低于**规则 0.9294（`docs/assets/run020-bench/run020-real-compiler-v3-compiler`） |
 | E2E 闭环（登录 + 创建） | **VERIFIED** | 两条链路均 需求→编译×2→Oracle 绑定→稳定回放×3→审批→正式 Run PASSED；创建链路含 `state_query` 业务状态证据（18s / 19s） |
 | 前端智能编译工作台 | **PARTIAL** | `/compile` 真实 API 接入；tsc/build 通过；axe/UI 验收未扩展 |
-| 全量后端回归 | **VERIFIED** | 1320 passed / 16 skipped / 0 failed；ruff check/format 通过 |
+| 全量后端回归 | **VERIFIED** | 1321 passed / 16 skipped / 0 failed；ruff check/format 通过 |
 | PostgreSQL 16 | **NOT_RUN（本地）** | 16 项 skip；CI Nightly PG job 覆盖，本轮无实跑证据 |
 | CI Benchmark Gate | **PARTIAL** | workflow 已提交；holdout guard 本地验证；dispatch 需 Actions 权限 |
 | Reliability Gate | **BLOCKED** | 无 Actions 写权限；未标记 PASS |

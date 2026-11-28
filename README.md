@@ -1,5 +1,17 @@
 # TraceGuard
 
+> **RUN-020（2026-11-28）AI-Native 质量闭环**：
+> 统一 AI Runtime（RULE / FAKE / REAL 三态隔离、Retry-After、结构化 Schema、三层预算、
+> JSONL + `tg_llm_call` 双写审计、fail-closed）；自然语言需求 → 可执行 TestCase 候选
+> （画像白名单定位器、6 类歧义阻断、真实浏览器回放 ×2 才进审核队列）；
+> 多根因诊断裁决层（证据簇化 / 独立支持 / 冲突弃权 / 主因排序）；
+> 受控 Repair 契约（路径白名单、证据必填、禁止弱化断言 / 改 Oracle）；
+> 统一 Benchmark（manifest 逐条 SHA-256、三 suite 单一入口、rule/fake/real 分列）。
+> 本地全量 **1321 passed / 16 skipped / 0 failed**；登录与创建两条 E2E 真实闭环 PASSED；
+> 真实 DeepSeek 编译臂 46 调用 / $0.0067，**step accuracy 0.9014 低于规则 0.9294（负结果照实记录）**。
+> 权威结论：`docs/RUN-020-FINAL-REPORT.md`；基准证据：`docs/assets/run020-bench/`。
+> PG16 本地 NOT_RUN（16 skip）；CI 真实 LLM Secret 与 Reliability Gate 仍 BLOCKED。
+
 > **RUN-019-R2（2026-11-27）收口完成**：
 > 修复 Nightly #65 的真实失败根因——UI 验收脚本仍在操作已删除的 `#tc-steps`，
 > 改为真实操作可视化 StepEditor（并补齐断言 expected 的可视化编辑）；
