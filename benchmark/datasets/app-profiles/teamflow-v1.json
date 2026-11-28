@@ -1,0 +1,182 @@
+{
+  "profile_id": "teamflow",
+  "version": "v1",
+  "base_url": "",
+  "auth": {"mode": "form", "login_route": "/login"},
+  "routes": [
+    {"path": "/login", "page_id": "login", "title": "TeamFlow 登录", "requires_auth": false},
+    {"path": "/projects", "page_id": "projects", "title": "项目列表", "requires_auth": false},
+    {"path": "/projects/new", "page_id": "project_new", "title": "新建项目", "requires_auth": false},
+    {
+      "path": "/projects/{project_key}",
+      "page_id": "project_detail",
+      "title": "项目详情",
+      "requires_auth": false
+    }
+  ],
+  "elements": {
+    "login.username": {
+      "key": "login.username",
+      "page_id": "login",
+      "strategy": "test_id",
+      "value": "username",
+      "semantic": "用户名输入框",
+      "description": "登录表单用户名"
+    },
+    "login.password": {
+      "key": "login.password",
+      "page_id": "login",
+      "strategy": "test_id",
+      "value": "password",
+      "semantic": "密码输入框",
+      "description": "登录表单密码"
+    },
+    "login.submit": {
+      "key": "login.submit",
+      "page_id": "login",
+      "strategy": "test_id",
+      "value": "login-submit",
+      "semantic": "登录按钮",
+      "description": "提交登录表单"
+    },
+    "login.message": {
+      "key": "login.message",
+      "page_id": "login",
+      "strategy": "test_id",
+      "value": "login-message",
+      "semantic": "登录结果提示",
+      "description": "登录成功/失败提示区域"
+    },
+    "projects.title": {
+      "key": "projects.title",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "page-title",
+      "semantic": "页面标题",
+      "description": "项目列表标题"
+    },
+    "projects.rows": {
+      "key": "projects.rows",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "project-rows",
+      "semantic": "项目列表表格",
+      "description": "项目行容器"
+    },
+    "projects.row": {
+      "key": "projects.row",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "project-row",
+      "semantic": "项目行",
+      "description": "单个项目行"
+    },
+    "projects.empty": {
+      "key": "projects.empty",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "empty-state",
+      "semantic": "空状态",
+      "description": "无项目时的空状态"
+    },
+    "projects.banner_success": {
+      "key": "projects.banner_success",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "banner-success",
+      "semantic": "创建成功提示",
+      "description": "创建成功横幅"
+    },
+    "projects.banner_error": {
+      "key": "projects.banner_error",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "banner-error",
+      "semantic": "创建失败提示",
+      "description": "创建失败横幅"
+    },
+    "projects.detail_link": {
+      "key": "projects.detail_link",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "detail-link",
+      "semantic": "详情链接",
+      "description": "进入项目详情"
+    },
+    "projects.nav_new": {
+      "key": "projects.nav_new",
+      "page_id": "projects",
+      "strategy": "test_id",
+      "value": "nav-new",
+      "semantic": "新建项目入口",
+      "description": "导航到新建项目"
+    },
+    "project_new.name": {
+      "key": "project_new.name",
+      "page_id": "project_new",
+      "strategy": "test_id",
+      "value": "project-name",
+      "semantic": "项目名称输入框",
+      "description": "新建项目名称"
+    },
+    "project_new.description": {
+      "key": "project_new.description",
+      "page_id": "project_new",
+      "strategy": "test_id",
+      "value": "project-description",
+      "semantic": "项目描述输入框",
+      "description": "新建项目描述"
+    },
+    "project_new.submit": {
+      "key": "project_new.submit",
+      "page_id": "project_new",
+      "strategy": "test_id",
+      "value": "create-submit",
+      "semantic": "创建按钮",
+      "description": "提交新建项目表单"
+    },
+    "project_new.message": {
+      "key": "project_new.message",
+      "page_id": "project_new",
+      "strategy": "test_id",
+      "value": "create-message",
+      "semantic": "创建结果提示",
+      "description": "表单内创建结果提示"
+    },
+    "project_detail.title": {
+      "key": "project_detail.title",
+      "page_id": "project_detail",
+      "strategy": "test_id",
+      "value": "page-title",
+      "semantic": "页面标题",
+      "description": "项目详情标题"
+    },
+    "project_detail.key": {
+      "key": "project_detail.key",
+      "page_id": "project_detail",
+      "strategy": "test_id",
+      "value": "project-key",
+      "semantic": "项目 Key",
+      "description": "项目 Key 展示"
+    }
+  },
+  "test_data": {
+    "valid_user": {"username": "tester", "password": "tester123"},
+    "invalid_user": {"username": "tester", "password": "wrong-password"},
+    "project_name_template": "RUN020-项目-{suffix}",
+    "project_description": "由 TraceGuard 自然语言编译器生成"
+  },
+  "expectations": {
+    "login_success_text": "登录成功",
+    "login_error_text": "登录失败",
+    "create_success_text": "项目创建成功",
+    "create_error_text": "创建失败",
+    "projects_title": "项目列表",
+    "projects_empty_text": "暂无项目"
+  },
+  "business_api": {
+    "project_state": "/api/state/projects",
+    "projects": "/api/projects"
+  },
+  "notes": "TeamFlow 演示应用；所有定位器只来自 data-testid，禁止编译器生成 css/xpath。"
+}

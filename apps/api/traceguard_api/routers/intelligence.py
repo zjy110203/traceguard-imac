@@ -30,9 +30,10 @@ def _http(exc: AppError) -> HTTPException:
         "VALIDATION_ERROR": 422,
         "AUTHORIZATION_ERROR": 403,
     }
+    semantic_code = str((exc.details or {}).get("code") or exc.code.value)
     return HTTPException(
         status_code=mapping.get(exc.code.value, 400),
-        detail={"code": exc.code.value, "message": exc.message},
+        detail={"code": semantic_code, "message": exc.message, **dict(exc.details or {})},
     )
 
 
@@ -65,6 +66,81 @@ def _run_workspace_of(run_id: str, request: Request) -> dict[str, Any]:
         request=request,
     )
     return run
+
+
+# ----------------------------------------------------- natural language compile
+
+
+class NLCompileReq(BaseModel):
+    requirement: str | None = None
+    answers: dict[str, Any] | None = None
+    verify: bool = True
+    suffix: str | None = None
+
+
+def _intent_and_scope(intent_id: str, request: Request) -> dict[str, Any]:
+    intent = get_services().rt.catalog.get_intent(intent_id)
+    if not intent:
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "intent not found"})
+    require_entity_workspace(
+        principal_of(request),
+        intent.get("workspace_id"),
+        resource_type="intent",
+        resource_id=intent_id,
+        request=request,
+    )
+    return intent
+
+
+@router.post("/intents/{intent_id}/compile-draft")
+async def compile_draft(intent_id: str, request: Request, req: NLCompileReq | None = None) -> dict:
+    """自然语言需求 → 解析结果 / 步骤 / 断言 / Oracle 候选 / 待确认问题。
+
+    只做分析与草稿，不创建用例；阻断问题在此完整返回，供前端逐条确认。
+    """
+    _intent_and_scope(intent_id, request)
+    body = req or NLCompileReq()
+    try:
+        return await run_in_threadpool(
+            get_services().nl_compiler.draft,
+            intent_id,
+            body.requirement,
+            suffix=body.suffix,
+        )
+    except AppError as exc:
+        raise _http(exc) from exc
+
+
+@router.post("/intents/{intent_id}/compile", status_code=201)
+async def compile_intent(intent_id: str, request: Request, req: NLCompileReq | None = None) -> dict:
+    """生成候选用例（DRAFT）→ 真实回放 ×2 → 通过后才进入 PENDING 审核队列。
+
+    有阻断问题时返回 409 ``COMPILE_BLOCKED_BY_AMBIGUITY``（含问题清单）；
+    回放未通过返回 412 ``COMPILATION_NOT_EXECUTABLE``（含 run/步骤失败原因）。
+    """
+    _intent_and_scope(intent_id, request)
+    body = req or NLCompileReq()
+    try:
+        return await run_in_threadpool(
+            get_services().nl_compiler.compile,
+            intent_id,
+            body.requirement,
+            answers=body.answers,
+            verify=body.verify,
+            suffix=body.suffix,
+        )
+    except AppError as exc:
+        raise _http(exc) from exc
+
+
+@router.get("/intents/{intent_id}/compile-questions")
+async def compile_questions(intent_id: str, request: Request) -> dict:
+    """查询该需求当前待确认问题（没有草稿时按需求即时解析）。"""
+    _intent_and_scope(intent_id, request)
+    try:
+        return await run_in_threadpool(get_services().nl_compiler.questions, intent_id)
+    except AppError as exc:
+        raise _http(exc) from exc
 
 
 # ----------------------------------------------------------------- exploration
@@ -578,6 +654,53 @@ class RepairLLMReq(BaseModel):
     run_id: str | None = None
     diagnosis_id: str | None = None
     propose: bool = False
+
+
+class RepairPlanReq(BaseModel):
+    testcase_id: str
+    base_version: int = 1
+    step_id: str
+    run_id: str | None = None
+    diagnosis_id: str | None = None
+    evidence_refs: list[str] | None = None
+    observed_elements: list[dict[str, Any]] | None = None
+    use_llm: bool = False
+    create_proposal: bool = False
+
+
+@router.post("/repairs/patch-plan", status_code=200)
+async def repair_patch_plan(req: RepairPlanReq, request: Request) -> dict[str, Any]:
+    """受控修复计划：候选定位器 → PatchContract → （可选）提案。
+
+    候选必须来自真实观测或应用画像；没有证据引用直接 422。
+    """
+    tc = get_services().rt.catalog.get_testcase(req.testcase_id)
+    if not tc:
+        raise HTTPException(404, detail={"code": "NOT_FOUND", "message": "testcase not found"})
+    require_entity_workspace(
+        principal_of(request),
+        tc.get("workspace_id"),
+        resource_type="testcase",
+        resource_id=req.testcase_id,
+        request=request,
+    )
+    if req.run_id:
+        _run_workspace_of(req.run_id, request)
+    try:
+        return await run_in_threadpool(
+            get_services().repair.patch_plan,
+            testcase_id=req.testcase_id,
+            base_version=req.base_version,
+            step_id=req.step_id,
+            observed_elements=req.observed_elements,
+            evidence_refs=req.evidence_refs,
+            run_id=req.run_id,
+            use_llm=req.use_llm,
+            create_proposal=req.create_proposal,
+            diagnosis_id=req.diagnosis_id,
+        )
+    except AppError as exc:
+        raise _http(exc) from exc
 
 
 @router.post("/repairs/llm-suggest", status_code=201)

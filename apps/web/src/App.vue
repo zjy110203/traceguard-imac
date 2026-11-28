@@ -8,7 +8,7 @@ import {
   ArrowRight, Bot, Building2, ChevronRight, CircleCheck, CircleX, Command, Cpu, Database,
   FileCode2, Gauge, GitCompare, KeyRound, LayoutDashboard, ListChecks, LoaderCircle, LogOut, Menu, Moon,
   PanelLeftClose, PanelLeftOpen, PlayCircle, Search, Settings2, ShieldCheck,
-  Stethoscope, Sun, UserRound, Users, Wrench, X,
+  Sparkles, Stethoscope, Sun, UserRound, Users, Wrench, X,
 } from '@lucide/vue'
 import { api, endpoints } from './api'
 import {
@@ -77,6 +77,7 @@ const groups = computed<NavGroup[]>(() => [
     items: [
       { label: '质量总览', to: '/', icon: LayoutDashboard },
       { label: '测试需求', to: '/intents', icon: ListChecks, count: health.value?.counts?.intents },
+      { label: '智能编译', to: '/compile', icon: Sparkles },
       { label: '测试资产', to: '/testcases', icon: FileCode2, count: health.value?.counts?.testcases },
       { label: 'Oracle 契约', to: '/oracles', icon: ShieldCheck },
       { label: '执行中心', to: '/runs', icon: PlayCircle, count: health.value?.counts?.runs },

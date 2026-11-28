@@ -4,6 +4,7 @@ const routes = [
   { path: '/login', name: 'login', component: () => import('./views/LoginView.vue'), meta: { title: '登录', crumb: '登录', public: true } },
   { path: '/', name: 'dashboard', component: () => import('./views/DashboardView.vue'), meta: { title: '总览', crumb: '总览' } },
   { path: '/intents', name: 'intents', component: () => import('./views/IntentsView.vue'), meta: { title: '测试需求', crumb: '测试需求' } },
+  { path: '/compile', name: 'compile', component: () => import('./views/CompileView.vue'), meta: { title: '智能编译', crumb: '智能编译' } },
   { path: '/testcases', name: 'testcases', component: () => import('./views/TestCasesView.vue'), meta: { title: '测试资产', crumb: '测试资产' } },
   { path: '/testcases/:id', name: 'testcase-detail', component: () => import('./views/TestCaseDetailView.vue'), meta: { title: '用例详情', crumb: '测试资产 / 用例详情' } },
   { path: '/oracles', name: 'oracles', component: () => import('./views/OraclesView.vue'), meta: { title: 'Oracle 契约', crumb: '测试资产 / Oracle 契约' } },

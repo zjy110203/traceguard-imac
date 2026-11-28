@@ -9,6 +9,7 @@ import threading
 from dataclasses import dataclass
 
 from traceguard_api.runtime import Runtime, get_runtime
+from traceguard_api.services.compiler_service import NLCompilerService
 from traceguard_api.services.diagnosis_service import DiagnosisService
 from traceguard_api.services.exploration_service import ExplorationService
 from traceguard_api.services.graph_service import GraphService
@@ -28,6 +29,7 @@ class Services:
     exploration: ExplorationService
     timeline: TimelineService
     stability: StabilityReplayService
+    nl_compiler: NLCompilerService
 
 
 _services: Services | None = None
@@ -48,12 +50,14 @@ def get_services() -> Services:
                 exploration=ExplorationService(rt),
                 timeline=TimelineService(rt),
                 stability=StabilityReplayService(rt),
+                nl_compiler=NLCompilerService(rt),
             )
             # Benchmark 等横切组件通过 Runtime 访问服务（避免循环 import）
             rt.services_diagnosis = services.diagnosis  # type: ignore[attr-defined]
             rt.services_graph = services.graph  # type: ignore[attr-defined]
             rt.services_probe = services.probe  # type: ignore[attr-defined]
             rt.services_repair = services.repair  # type: ignore[attr-defined]
+            rt.services_nl_compiler = services.nl_compiler  # type: ignore[attr-defined]
             _services = services
         return _services
 

@@ -26,6 +26,12 @@ from traceguard_evidence.diagnosis.engine import (
     HypothesisStatus,
     hypothesis_confidence,
 )
+from traceguard_evidence.diagnosis.multifault import (
+    EvidenceItem,
+    MultiFaultAdjudicator,
+    build_clusters,
+    mechanism_of_evidence,
+)
 from traceguard_evidence.probe.feedback import ProbeSignal, merge_signals
 
 from traceguard_api.runtime import Runtime
@@ -544,6 +550,7 @@ class DiagnosisService:
         adjudication = adjudicator.adjudicate([h.to_dict() for h in hypotheses])
 
         result = self.engine.diagnose(symptom, hypotheses, adjudication=adjudication)
+        multifault = self._multifault_block(hypotheses, evidence)
         doc = {
             "diagnosis_id": result.diagnosis_id,
             "run_id": run_id,
@@ -560,6 +567,8 @@ class DiagnosisService:
                 dict.fromkeys([r["id"] for h in hypotheses for r in h.to_dict()["supporting"]])
             ),
             "graph_adjudication": result.graph_adjudication,
+            "multifault": multifault,
+            "abstain_reason": multifault.get("abstain_reason", ""),
             "hypothesis_dedup": dedup_audit,
             "flaky_characteristic": flaky,
             "engine": (
@@ -670,6 +679,9 @@ class DiagnosisService:
         doc["root_causes"] = result.root_causes
         doc["unresolved_conflicts"] = result.unresolved_conflicts
         doc["graph_adjudication"] = result.graph_adjudication
+        multifault = self._multifault_block(hypotheses, evidence_rows)
+        doc["multifault"] = multifault
+        doc["abstain_reason"] = multifault.get("abstain_reason", "")
         doc["hypothesis_dedup"] = reassess_dedup_audit
         doc["probe_feedback"] = [r.to_dict() for r in results]
         doc["probe_evidence_ids"] = list(
@@ -948,6 +960,40 @@ class DiagnosisService:
             "TIMEOUT": (DOMAIN_EXEC, FailureMechanism.TIMING),
         }
         return mapping.get(domain.upper(), (FailureDomain.UNKNOWN, FailureMechanism.UNKNOWN))
+
+    def _multifault_block(
+        self, hypotheses: list[Hypothesis], evidence: list[Any]
+    ) -> dict[str, Any]:
+        """RUN-020 WP3：证据簇化 + 多根因裁决（附加层，不改写既有引擎结论）。"""
+        items: list[EvidenceItem] = []
+        for e in evidence or []:
+            if isinstance(e, dict):
+                eid = str(e.get("evidence_id") or "")
+                source_type = str(e.get("source_type") or "")
+                content = {"source_ref": str(e.get("source_ref") or "")}
+                ts = _parse_ts(e.get("captured_at"))
+                trust = str(e.get("source_trust") or "")
+                step_id = str(e.get("source_ref") or "")
+            else:
+                content = dict(getattr(e, "content", None) or {})
+                eid = str(getattr(e, "evidence_id", "") or "")
+                source_type = str(getattr(e, "source_type", "") or "")
+                ts = _parse_ts(getattr(e, "captured_at", None))
+                trust = str(getattr(e, "source_trust", "") or "")
+                step_id = str(content.get("step_id") or "")
+            if not eid:
+                continue
+            items.append(
+                EvidenceItem(
+                    evidence_id=eid,
+                    step_id=step_id,
+                    mechanism=mechanism_of_evidence(source_type, content),
+                    ts=ts,
+                    source_trust=trust,
+                )
+            )
+        clusters = build_clusters(items)
+        return MultiFaultAdjudicator().adjudicate([h.to_dict() for h in hypotheses], clusters)
 
     @staticmethod
     def _business_detail(failed_biz: list[dict[str, Any]]) -> str:

@@ -472,6 +472,234 @@ class RepairService:
             )
         return out
 
+    def patch_plan(
+        self,
+        *,
+        testcase_id: str,
+        base_version: int,
+        step_id: str,
+        observed_elements: list[dict[str, Any]] | None = None,
+        evidence_refs: list[str] | None = None,
+        run_id: str | None = None,
+        use_llm: bool = False,
+        create_proposal: bool = False,
+        diagnosis_id: str | None = None,
+    ) -> dict[str, Any]:
+        """RUN-020 WP4：受控修复计划（Locator 修复 + LLM 补丁契约校验）。
+
+        不变量：
+        - 候选定位器只能来自**真实观测**或应用画像，不允许猜 css/xpath；
+        - 所有补丁先过 ``PatchContract``（路径白名单/证据必填/禁止弱化）；
+        - 只有 ``create_proposal=True`` 且契约通过时才创建提案（仍须人工审批）。
+        """
+        from traceguard_agents.healing.locator_repair import (
+            candidates_from_observed,
+            plan_locator_repair,
+        )
+        from traceguard_contracts.models import TestCaseVersion
+
+        base_doc = self.rt.catalog.get_version(testcase_id, base_version)
+        if not base_doc:
+            raise AppError(ErrorCode.NOT_FOUND, "base testcase version not found")
+        base = TestCaseVersion(
+            **{k: v for k, v in base_doc.items() if k in TestCaseVersion.model_fields}
+        )
+        available: set[str] = set()
+        if run_id:
+            for ev in self.rt.evidence.list(run_id=run_id, limit=500):
+                available.add(ev.evidence_id)
+        refs = [str(r) for r in (evidence_refs or []) if str(r).strip()]
+        if not refs and available:
+            refs = sorted(available)[:3]
+        if not refs:
+            raise AppError(
+                ErrorCode.VALIDATION_ERROR,
+                "EVIDENCE_REQUIRED: 修复计划必须引用真实证据（run_id 或 evidence_refs）",
+            )
+        if not available:
+            # 没有 run 上下文时逐个核验引用是否真实存在：不存在的证据不能用来"修"。
+            for ref in refs:
+                try:
+                    if self.rt.evidence.get(ref) is not None:
+                        available.add(ref)
+                except Exception:  # noqa: BLE001 - 查询失败按"不可证明"处理
+                    continue
+
+        candidates = candidates_from_observed(observed_elements or [])
+        candidate_source = "observed"
+        if not candidates:
+            candidates = self._profile_candidates(base, step_id)
+            candidate_source = "app_profile"
+
+        plan = plan_locator_repair(
+            base,
+            step_id,
+            candidates,
+            evidence_refs=refs,
+            available_evidence_ids=available,
+        )
+        llm_meta: dict[str, Any] = {"called": False, "reason": "disabled"}
+        if use_llm and not plan.accepted:
+            llm_meta = self._llm_patch_proposal(
+                base,
+                step_id=step_id,
+                run_id=run_id or "",
+                evidence_ids=refs,
+                available_evidence_ids=available,
+            )
+        out: dict[str, Any] = {
+            "testcase_id": testcase_id,
+            "base_version": base_version,
+            "step_id": step_id,
+            "candidate_source": candidate_source,
+            "candidates": [c.to_dict() for c in candidates],
+            "plan": plan.to_dict(),
+            "evidence_refs": refs,
+            "llm": llm_meta,
+            "contract_version": "patch-contract-v1",
+            "proposal": None,
+        }
+        accepted_changes = plan.patch_set.get("changes") if plan.accepted else None
+        if use_llm and not accepted_changes and llm_meta.get("accepted_changes"):
+            accepted_changes = llm_meta["accepted_changes"]
+        if create_proposal and accepted_changes:
+            out["proposal"] = self.propose(
+                testcase_id=testcase_id,
+                base_version=base_version,
+                changes=accepted_changes,
+                reason=f"受控修复计划：{step_id}",
+                created_by="agent:repair-planner",
+                diagnosis_id=diagnosis_id,
+                source_run_id=run_id,
+                repair_source="rule:locator-fixture",
+                trusted_source=True,
+            )
+        return out
+
+    def _profile_candidates(self, base: Any, step_id: str) -> list[Any]:
+        """从应用画像取同语义的备选定位器（页面未变化时的确定性修复来源）。"""
+        from traceguard_agents.compiler.nl.app_profile import default_profile
+        from traceguard_agents.healing.locator_repair import LocatorCandidate
+
+        step = next((s for s in base.steps if s.step_id == step_id), None)
+        if step is None or step.target is None:
+            return []
+        try:
+            profile = default_profile()
+        except Exception:  # noqa: BLE001 - 画像不可用不阻断修复计划
+            return []
+        current = next(
+            (
+                el
+                for el in profile.elements.values()
+                if el.value == step.target.value and el.strategy == step.target.strategy
+            ),
+            None,
+        )
+        if current is None:
+            return []
+        return [
+            LocatorCandidate(
+                strategy=el.strategy,
+                value=el.value,
+                stability_score=float(
+                    {
+                        "role": 0.9,
+                        "accessible_name": 0.88,
+                        "test_id": 0.85,
+                        "label": 0.72,
+                        "placeholder": 0.68,
+                    }.get(el.strategy, 0.5)
+                ),
+                source="app_profile",
+            )
+            for el in profile.elements_of(current.page_id)
+            if el.semantic == current.semantic and el.key != current.key
+        ]
+
+    def _llm_patch_proposal(
+        self,
+        base: Any,
+        *,
+        step_id: str,
+        run_id: str,
+        evidence_ids: list[str],
+        available_evidence_ids: set[str] | None,
+    ) -> dict[str, Any]:
+        """LLM 只产出补丁建议；先过契约，再决定是否可进入提案。"""
+        from traceguard_agents.healing.patch_contract import PatchContract
+
+        runtime = self.rt.ai_runtime()
+        if runtime is None:
+            return {"called": False, "reason": "LLM_NOT_CONFIGURED", "accepted_changes": []}
+        import json
+
+        messages = [
+            {
+                "role": "system",
+                "content": (
+                    "你是测试用例修复建议器。只能提出步骤级修复（定位器/等待/步骤值），"
+                    "禁止修改断言、Oracle、用例 ID 或版本。"
+                    "只输出 JSON：{changes:[{path,value,reason}],evidence_refs:[...],rationale}；"
+                    "path 只允许 steps[i].target.value|strategy、steps[i].value、"
+                    "steps[i].description、run_config.timeout_ms。"
+                ),
+            },
+            {
+                "role": "user",
+                "content": (
+                    f"失败步骤：{step_id}\n"
+                    f"步骤快照：{json.dumps([s.model_dump(mode='json') for s in base.steps], ensure_ascii=False)[:6000]}\n"
+                    f"可用证据 ID：{json.dumps(evidence_ids[:10])}\n"
+                    "输出补丁 JSON。"
+                ),
+            },
+        ]
+        from traceguard_agents.ai.runtime import AIRequest
+
+        result = runtime.execute(
+            AIRequest(
+                task_kind="repair_patch_set",
+                messages=messages,
+                schema_id="repair_patch_set",
+                max_tokens=900,
+                agent="repair",
+                run_id=run_id,
+                task_id=base.testcase_id,
+                prompt_version="repair_patch@v1",
+            )
+        )
+        if not result.ok or not result.payload:
+            return {
+                "called": True,
+                "fallback": True,
+                "reason": result.error_kind or "LLM_NO_PAYLOAD",
+                "provenance": result.provenance.value,
+                "accepted_changes": [],
+            }
+        changes = list(result.payload.get("changes") or [])
+        contract = PatchContract()
+        validation = contract.validate(
+            base,
+            changes,
+            evidence_refs=list(result.payload.get("evidence_refs") or []),
+            available_evidence_ids=available_evidence_ids,
+        )
+        if validation.ok:
+            candidate = contract.apply(base, changes)
+            after = contract.validate_after(base, candidate)
+            validation = after if not after.ok else validation
+        return {
+            "called": True,
+            "fallback": not validation.ok,
+            "provenance": result.provenance.value,
+            "model": result.model,
+            "contract": validation.to_dict(),
+            "accepted_changes": changes if validation.ok else [],
+            "rejected_changes": [] if validation.ok else changes,
+            "trace_id": result.trace_id,
+        }
+
     def get(self, proposal_id: str) -> dict[str, Any]:
         rec = self.rt.docs.get(proposal_id)
         if not rec or rec.kind != "repair":

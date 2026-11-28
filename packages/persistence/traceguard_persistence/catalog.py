@@ -398,6 +398,82 @@ class CatalogService:
             trusted, title=title, workspace_id=workspace_id, review_status=review_status
         )
 
+    def mark_candidate_pending(
+        self,
+        testcase_id: str,
+        version: int,
+        *,
+        verification: dict[str, Any],
+        source_ref: str = "",
+    ) -> dict[str, Any]:
+        """RUN-020 WP2-T6：把**已通过真实回放**的候选从 DRAFT 推进到 PENDING。
+
+        这不是人工审批（PENDING 只是进入审核队列），因此不要求人类主体；但必须满足：
+        - 版本来源是服务端可信编译器流程（``compile_source=compiler`` + ``source_origin=compiler_flow``）；
+        - 当前状态是 DRAFT（幂等：已 PENDING 直接返回，不重复推进）；
+        - ``verification["executable"] == "true"``（未验证/验证失败一律拒绝）。
+
+        推进记录写入 ``doc["preflight"]`` 与 ``doc["status_history"]``，可审计。
+        """
+        with self.db.session() as s:
+            v = s.get(TestCaseVersionRow, f"{testcase_id}@{version}")
+            if not v:
+                raise AppError(ErrorCode.NOT_FOUND, "testcase version not found")
+            doc = dict(v.doc or {})
+            if v.review_status == "PENDING":
+                return {
+                    "testcase_id": testcase_id,
+                    "version": version,
+                    "review_status": "PENDING",
+                    "idempotent": True,
+                }
+            if v.review_status != "DRAFT":
+                raise AppError(
+                    ErrorCode.CONFLICT,
+                    f"CANDIDATE_STATUS_NOT_DRAFT: 当前 {v.review_status}，不能推进为 PENDING",
+                )
+            if (
+                str(doc.get("compile_source")) != "compiler"
+                or str(doc.get("source_origin")) != "compiler_flow"
+            ):
+                raise AppError(
+                    ErrorCode.VALIDATION_ERROR,
+                    "CANDIDATE_SOURCE_NOT_COMPILER: 只有编译器流程候选允许自动进入审核队列",
+                )
+            if str(verification.get("executable")) != "true":
+                raise AppError(
+                    ErrorCode.PRECONDITION_FAILED,
+                    "CANDIDATE_NOT_EXECUTABLE: 未通过真实回放的候选不得进入审核队列",
+                    details={"verification": verification},
+                )
+            doc["preflight"] = dict(verification)
+            doc["preflight_source_ref"] = str(source_ref or doc.get("source_ref") or "")
+            doc["status_history"] = list(doc.get("status_history") or []) + [
+                {
+                    "from": "DRAFT",
+                    "to": "PENDING",
+                    "reason": "PREFLIGHT_EXECUTABLE",
+                    "runs": [r.get("run_id") for r in verification.get("runs") or []],
+                    "at": utc_now_iso(),
+                }
+            ]
+            doc["review_status"] = "PENDING"
+            doc["authoring_hash"] = authoring_digest(doc)
+            v.doc = doc
+            v.review_status = "PENDING"
+            v.review_revision = int(v.review_revision or 0) + 1
+            row = s.get(TestCaseRow, testcase_id)
+            if row is not None:
+                row.review_status = "PENDING"
+                row.updated_at = utc_now_iso()
+            s.flush()
+            return {
+                "testcase_id": testcase_id,
+                "version": version,
+                "review_status": "PENDING",
+                "idempotent": False,
+            }
+
     def create_testcase(
         self,
         payload: dict[str, Any],

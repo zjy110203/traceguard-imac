@@ -280,9 +280,19 @@ class RunPipeline:
     def _guard_reviewed(self, tc: TestCaseVersion, task: dict[str, Any] | None = None) -> None:
         # 沙箱验证允许执行 PENDING 候选版本（显式 sandbox 标记，不是普通入口）
         # 两个来源：版本自身 run_config.sandbox_only，或 Task.mode == "sandbox"（候选回放）
-        if tc.review_status == "PENDING" and (
-            (tc.run_config or {}).get("sandbox_only") is True
-            or (task or {}).get("mode") == "sandbox"
+        sandbox = (tc.run_config or {}).get("sandbox_only") is True or (task or {}).get(
+            "mode"
+        ) == "sandbox"
+        if tc.review_status == "PENDING" and sandbox:
+            return
+        # RUN-020 WP2-T6：编译器候选的 DRAFT 预检。
+        # 只允许"服务端可信编译器流程产出 + 沙箱任务"的 DRAFT 版本被执行，
+        # 用于"通过真实回放后才进入审核队列"；正式 Run（非 sandbox）仍要求 APPROVED。
+        if (
+            tc.review_status == "DRAFT"
+            and sandbox
+            and str(tc.compile_source) == "compiler"
+            and str(tc.source_origin) == "compiler_flow"
         ):
             return
         if tc.review_status != "APPROVED":

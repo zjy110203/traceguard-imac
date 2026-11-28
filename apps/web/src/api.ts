@@ -20,30 +20,38 @@ function csrfHeader(): Record<string, string> {
 export class ApiError extends Error {
   status: number
   code: string
-  constructor(status: number, code: string, message: string) {
+  /** 结构化错误详情（例如 409 COMPILE_BLOCKED_BY_AMBIGUITY 的 questions）。 */
+  detail: Record<string, unknown>
+  constructor(status: number, code: string, message: string, detail: Record<string, unknown> = {}) {
     super(message)
     this.status = status
     this.code = code
+    this.detail = detail
   }
 }
 
 async function parseError(res: Response): Promise<ApiError> {
   let code = 'HTTP_' + res.status
   let message = `请求失败（HTTP ${res.status}）`
+  const detail: Record<string, unknown> = {}
   try {
     const body = await res.json()
-    const detail = body?.detail ?? body?.error ?? body
-    if (typeof detail === 'string') {
-      message = detail
-    } else if (detail && typeof detail === 'object') {
-      code = String(detail.code ?? code)
-      message = String(detail.message ?? detail.detail ?? message)
-      if (Array.isArray(detail)) message = detail.map((d: any) => d.msg).join('; ')
+    const payload = body?.detail ?? body?.error ?? body
+    if (typeof payload === 'string') {
+      message = payload
+    } else if (Array.isArray(payload)) {
+      message = payload.map((d: any) => d?.msg ?? String(d)).join('; ')
+    } else if (payload && typeof payload === 'object') {
+      code = String(payload.code ?? code)
+      message = String(payload.message ?? payload.detail ?? message)
+      for (const [key, value] of Object.entries(payload)) {
+        detail[key] = value
+      }
     }
   } catch {
     /* 非 JSON 错误体 */
   }
-  return new ApiError(res.status, code, message)
+  return new ApiError(res.status, code, message, detail)
 }
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
