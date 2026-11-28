@@ -1,0 +1,48 @@
+{
+  "dataset_id": "repair-holdout",
+  "version": "v1",
+  "suite": "repair",
+  "holdout": true,
+  "case_count": 24,
+  "scenarios": [
+    "LOCATOR_TEST_ID_CHANGED",
+    "MULTI_CANDIDATE",
+    "NO_STABLE_CANDIDATE"
+  ],
+  "evaluation_policy": {
+    "repair_success_rate": "可修复样本中给出正确新定位器的比例",
+    "false_repair_rate": "给出修复但定位器错误的比例",
+    "regression_pass_rate": "NOT_MEASURED（需真实回归 Run）",
+    "rollback_rate": "NOT_MEASURED",
+    "human_acceptance_rate": "NOT_MEASURED（无人评审）"
+  },
+  "cases": {
+    "rp-id-01": "fff16089ede020411e6b96040e3c0db6d332d582fb1e163e9ddb51ce48444cf1",
+    "rp-id-02": "e8fe32497cf55a40eaace37c6e21178062f8f7bfa292160763cea7c62f4d48ce",
+    "rp-id-03": "e6aeb74f13f13d6b1aa22a3191e5a2e791a937aee507776dd0bbd8f306239a0e",
+    "rp-id-04": "6824b399910b5533bcad2708e1cc8c33365309cdefeebd2e1450f9091678feef",
+    "rp-id-05": "ce39270aa9dfa77f5d20668f70e81366ef6e8c3cc892ef63fc3b3fa45b8074e9",
+    "rp-id-06": "6c41ecee753c4d820d7189963c5b5d951f1dced6a833393879f5e0dd407d863d",
+    "rp-id-07": "aee92392b774f9d4bae4db4f1229a9b3f2191ddd1947f8280455f65359ed5ca6",
+    "rp-id-08": "c2a6d47dd0be03855ce206480041843e092c7be4cc87927928250e4900a07c8b",
+    "rp-multi-01": "d10e891c120e6fbfcbd641b6d7be1dc5666fe9d311681a9782a1b018aab3bab1",
+    "rp-multi-02": "a5cf0f3fbf8abecae89ca371ab31aa95ada174c8b5e4a176d4ef7b8227b5c999",
+    "rp-multi-03": "5a8c2418d920a9cc38009c99ea049c36f46849c31e5b729f024adeda6d786376",
+    "rp-multi-04": "fe58de8b26582a9f24560058a62f083d8ffefeae8b34ff41f07a22c9aeb4133b",
+    "rp-multi-05": "e58020382193da42a4508afdb1933341400a9b4312ffadc4b25815a5f89d4818",
+    "rp-multi-06": "a03cf8478bcbe8a7a88c0aa95437bb61bed812c6dcc3cae17d740c20884064d0",
+    "rp-multi-07": "b252f8dc02b2b100566f6358b00b7842e3d08836239be312816600122c8b186e",
+    "rp-multi-08": "8f23900b0d52dc218577bc4cbb0a23457c4af670879e0c46e4690e766e6447d7",
+    "rp-nocand-01": "0ab623f847201f323224a99b19857c085ff11c3946b01027a715124bf4672225",
+    "rp-nocand-02": "e7341e74406001045ea0e21e936903f32cff2caf07c8eda2fa54189c0fd6650c",
+    "rp-nocand-03": "40e02aa3783c038222dd595cacaf916850d003b43d5c7e6b2a5f6d5aac26fd36",
+    "rp-nocand-04": "b2b8d902df6b2fcc2782c4f24a440be6c626ccc6391a2d0b52596c23f1eb0b38",
+    "rp-nocand-05": "39f32c1bd08e5a83c4b39a9d78c4cfea71e2e405ef947227991722b2f7330df6",
+    "rp-nocand-06": "96921b9ce3b6de3cf455e09089c404b500afa9d558e37705307eef19cddc61d6",
+    "rp-nocand-07": "69b183c3476eba5402b2e49d6b8230dcfa039c1f8f98a5d0a1710efcbbf730fc",
+    "rp-nocand-08": "6c41f9a04accc0c3cbc937d889be8eba5c65953d8e80c3d0eb130dce4018b3ef"
+  },
+  "manifest_sha256": "3d4e5b091d146fb1aadde7ff7ae2b9842a2fa7c2addeb88eabff538b7a0364f6",
+  "notes": "定位器修复三类场景；断言修复不在本数据集（需 Oracle 版本上下文）。",
+  "frozen": true
+}

@@ -1,0 +1,101 @@
+# RUN-020 WP5/WP10：AI Benchmark 门禁。
+#
+# 两道检查：
+# 1) holdout-guard（PR/push）：冻结数据集只允许新增，禁止修改/删除；
+# 2) benchmark-dispatch（手动）：跑 rule 基线 + （有 Secret 时）真实 LLM 臂。
+#    无 Secret 时真实臂显式 BLOCKED 并写入 Job Summary —— 不静默通过、不伪造结果。
+name: Benchmark Gate
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "benchmark/**"
+      - "packages/agents/**"
+      - "packages/evidence/**"
+      - "scripts/run020_benchmark.py"
+      - "scripts/prepare_run020_datasets.py"
+      - ".github/workflows/benchmark-gate.yml"
+  push:
+    branches:
+      - "workbuddy/run*"
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: "suite（compiler/diagnosis/repair/all）"
+        required: false
+        default: all
+      arms:
+        description: "arms（rule / rule,real / rule,fake）"
+        required: false
+        default: "rule"
+      budget_usd:
+        description: "真实调用的应用侧预算（USD）"
+        required: false
+        default: "0.5"
+
+concurrency:
+  group: benchmark-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  holdout-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Holdout 只允许新增
+        run: |
+          python scripts/ci_holdout_guard.py --base "origin/${{ github.base_ref || 'main' }}"
+
+  benchmark-dispatch:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PYTHONPATH: packages/core:packages/contracts:packages/execution:packages/agents:packages/evidence:packages/persistence:apps/api:apps/teamflow:apps/workers:benchmark
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -r requirements.lock.txt || .venv/bin/pip install -r requirements.txt
+      - name: Rule baseline（必跑）
+        run: |
+          .venv/bin/python scripts/run020_benchmark.py \
+            --suite "${{ github.event.inputs.suite }}" \
+            --arms rule --repeats 1 --budget-usd 0
+      - name: Real LLM arm（仅当 Secret 存在）
+        env:
+          TG_LLM_PROVIDER: deepseek
+        run: |
+          if [ -z "${DEEPSEEK_API_KEY}" ]; then
+            {
+              echo "## Real LLM arm: BLOCKED"
+              echo ""
+              echo "仓库未配置 \`DEEPSEEK_API_KEY\` Secret。"
+              echo "配置方式：Settings → Secrets and variables → Actions → New repository secret。"
+              echo "本 Job 的 rule 基线结果仍然有效；真实模型能力未经本次 CI 验证。"
+            } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          .venv/bin/python scripts/run020_benchmark.py \
+            --suite "${{ github.event.inputs.suite }}" \
+            --arms rule,real --repeats 1 \
+            --budget-usd "${{ github.event.inputs.budget_usd }}"
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: run020-benchmark-${{ github.run_id }}
+          path: docs/assets/run020-bench/**
+          if-no-files-found: warn

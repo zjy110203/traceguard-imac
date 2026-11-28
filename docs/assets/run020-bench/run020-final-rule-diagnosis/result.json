@@ -1,0 +1,1737 @@
+{
+  "experiment_id": "run020-final-rule",
+  "spec": {
+    "experiment_id": "run020-final-rule",
+    "suite": "diagnosis",
+    "dataset": {
+      "dataset_id": "diagnosis-holdout",
+      "version": "v3",
+      "manifest_sha256": "019952da23735e470140cea5d7b66e04be1b452bf0991d2c947cfa6227629f3e",
+      "path": "/Users/dlp--test/Desktop/traceguard/benchmark/datasets/diagnosis-holdout-v3",
+      "holdout": true,
+      "case_count": 72
+    },
+    "arms": [
+      "rule"
+    ],
+    "repeats": 1,
+    "budget_usd": 0.0,
+    "seed": 20261128,
+    "prompt_version": "",
+    "model": ""
+  },
+  "results": [
+    {
+      "experiment_id": "run020-final-rule",
+      "suite": "diagnosis",
+      "arm": "rule",
+      "provenance": "RULE_PROVIDER",
+      "dataset": {
+        "dataset_id": "diagnosis-holdout",
+        "version": "v3",
+        "case_count": 72,
+        "holdout": true,
+        "suite": "diagnosis",
+        "scenarios": [
+          "API",
+          "AUTHORIZATION",
+          "JS",
+          "LOCATOR",
+          "MULTI_ROOT",
+          "NETWORK",
+          "NO_FAULT",
+          "PERSISTENCE",
+          "TIMING"
+        ],
+        "evaluation_policy": {
+          "macro_f1": "7 类机制 + NO_FAULT 的多标签宏平均",
+          "primary_accuracy": "主因标签完全一致",
+          "false_pass_rate": "GT 有根因但预测无根因且未弃权",
+          "false_alarm_rate": "GT 无根因但预测有根因",
+          "abstention_rate": "GT 有根因但预测弃权",
+          "calibration": "NOT_MEASURED（规则臂不输出概率）"
+        }
+      },
+      "status": "COMPLETED",
+      "reason": "",
+      "repeats": 1,
+      "metrics": {
+        "cases": 72,
+        "macro_f1": 1.0,
+        "per_label": {
+          "API": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "tn": 56,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "AUTHORIZATION": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "JS": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "LOCATOR": {
+            "tp": 16,
+            "fp": 0,
+            "fn": 0,
+            "tn": 56,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "NETWORK": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "PERSISTENCE": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "TIMING": {
+            "tp": 8,
+            "fp": 0,
+            "fn": 0,
+            "tn": 64,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "primary_accuracy": 1.0,
+        "false_pass_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "abstention_rate": 0.0,
+        "calibration": null,
+        "evidence_attribution_accuracy": null,
+        "false_pass_cases": [],
+        "false_alarm_cases": [],
+        "estimated_cost_usd": 0.0
+      },
+      "sample_count": 72,
+      "samples": [
+        {
+          "case_id": "dx-api-s-01",
+          "source": "synthetic",
+          "scenario_type": "API",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-r-01",
+          "source": "real",
+          "scenario_type": "API",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-s-02",
+          "source": "synthetic",
+          "scenario_type": "API",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-r-02",
+          "source": "real",
+          "scenario_type": "API",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-s-03",
+          "source": "synthetic",
+          "scenario_type": "API",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-r-03",
+          "source": "real",
+          "scenario_type": "API",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-s-04",
+          "source": "synthetic",
+          "scenario_type": "API",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-api-r-04",
+          "source": "real",
+          "scenario_type": "API",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-s-01",
+          "source": "synthetic",
+          "scenario_type": "NETWORK",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-r-01",
+          "source": "real",
+          "scenario_type": "NETWORK",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-s-02",
+          "source": "synthetic",
+          "scenario_type": "NETWORK",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-r-02",
+          "source": "real",
+          "scenario_type": "NETWORK",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-s-03",
+          "source": "synthetic",
+          "scenario_type": "NETWORK",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-r-03",
+          "source": "real",
+          "scenario_type": "NETWORK",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-s-04",
+          "source": "synthetic",
+          "scenario_type": "NETWORK",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-network-r-04",
+          "source": "real",
+          "scenario_type": "NETWORK",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "NETWORK",
+            "root_causes": [
+              "NETWORK"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "NETWORK"
+            ],
+            "primary": "NETWORK",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-s-01",
+          "source": "synthetic",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-r-01",
+          "source": "real",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-s-02",
+          "source": "synthetic",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-r-02",
+          "source": "real",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-s-03",
+          "source": "synthetic",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-r-03",
+          "source": "real",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-s-04",
+          "source": "synthetic",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-authorization-r-04",
+          "source": "real",
+          "scenario_type": "AUTHORIZATION",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "AUTHORIZATION",
+            "root_causes": [
+              "AUTHORIZATION"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "AUTHORIZATION"
+            ],
+            "primary": "AUTHORIZATION",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-s-01",
+          "source": "synthetic",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-r-01",
+          "source": "real",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-s-02",
+          "source": "synthetic",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-r-02",
+          "source": "real",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-s-03",
+          "source": "synthetic",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-r-03",
+          "source": "real",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-s-04",
+          "source": "synthetic",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-persistence-r-04",
+          "source": "real",
+          "scenario_type": "PERSISTENCE",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "PERSISTENCE",
+            "root_causes": [
+              "PERSISTENCE"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "PERSISTENCE"
+            ],
+            "primary": "PERSISTENCE",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-s-01",
+          "source": "synthetic",
+          "scenario_type": "LOCATOR",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-r-01",
+          "source": "real",
+          "scenario_type": "LOCATOR",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-s-02",
+          "source": "synthetic",
+          "scenario_type": "LOCATOR",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-r-02",
+          "source": "real",
+          "scenario_type": "LOCATOR",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-s-03",
+          "source": "synthetic",
+          "scenario_type": "LOCATOR",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-r-03",
+          "source": "real",
+          "scenario_type": "LOCATOR",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-s-04",
+          "source": "synthetic",
+          "scenario_type": "LOCATOR",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-locator-r-04",
+          "source": "real",
+          "scenario_type": "LOCATOR",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "LOCATOR",
+            "root_causes": [
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "LOCATOR"
+            ],
+            "primary": "LOCATOR",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-s-01",
+          "source": "synthetic",
+          "scenario_type": "TIMING",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-r-01",
+          "source": "real",
+          "scenario_type": "TIMING",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-s-02",
+          "source": "synthetic",
+          "scenario_type": "TIMING",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-r-02",
+          "source": "real",
+          "scenario_type": "TIMING",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-s-03",
+          "source": "synthetic",
+          "scenario_type": "TIMING",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-r-03",
+          "source": "real",
+          "scenario_type": "TIMING",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-s-04",
+          "source": "synthetic",
+          "scenario_type": "TIMING",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-timing-r-04",
+          "source": "real",
+          "scenario_type": "TIMING",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "TIMING",
+            "root_causes": [
+              "TIMING"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "TIMING"
+            ],
+            "primary": "TIMING",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-s-01",
+          "source": "synthetic",
+          "scenario_type": "JS",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-r-01",
+          "source": "real",
+          "scenario_type": "JS",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-s-02",
+          "source": "synthetic",
+          "scenario_type": "JS",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-r-02",
+          "source": "real",
+          "scenario_type": "JS",
+          "difficulty": "medium",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-s-03",
+          "source": "synthetic",
+          "scenario_type": "JS",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-r-03",
+          "source": "real",
+          "scenario_type": "JS",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-s-04",
+          "source": "synthetic",
+          "scenario_type": "JS",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-js-r-04",
+          "source": "real",
+          "scenario_type": "JS",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "JS",
+            "root_causes": [
+              "JS"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "JS"
+            ],
+            "primary": "JS",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-01",
+          "source": "synthetic",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-02",
+          "source": "real",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-03",
+          "source": "synthetic",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-04",
+          "source": "real",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-05",
+          "source": "synthetic",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-06",
+          "source": "real",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-07",
+          "source": "synthetic",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-multi-08",
+          "source": "real",
+          "scenario_type": "MULTI_ROOT",
+          "difficulty": "hard",
+          "expected": {
+            "abstain": false,
+            "primary": "API",
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ]
+          },
+          "predicted": {
+            "root_causes": [
+              "API",
+              "LOCATOR"
+            ],
+            "primary": "API",
+            "abstained": false,
+            "abstain_reason": "",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-01",
+          "source": "synthetic",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-02",
+          "source": "real",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-03",
+          "source": "synthetic",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-04",
+          "source": "real",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-05",
+          "source": "synthetic",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-06",
+          "source": "real",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-07",
+          "source": "synthetic",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        },
+        {
+          "case_id": "dx-ok-08",
+          "source": "real",
+          "scenario_type": "NO_FAULT",
+          "difficulty": "easy",
+          "expected": {
+            "abstain": true,
+            "primary": null,
+            "root_causes": []
+          },
+          "predicted": {
+            "root_causes": [],
+            "primary": null,
+            "abstained": true,
+            "abstain_reason": "NO_EVIDENCE",
+            "conflicts": 0
+          }
+        }
+      ],
+      "estimated_cost_usd": 0.0,
+      "started_at": "2026-11-28T00:48:34.320233+00:00",
+      "finished_at": "2026-11-28T00:48:34.322597+00:00",
+      "environment": {
+        "prompt_version": "",
+        "model": "",
+        "seed": 20261128,
+        "budget_usd": 0.0
+      }
+    }
+  ],
+  "arm_summary": {
+    "rule": {
+      "status": "COMPLETED",
+      "provenance": "RULE_PROVIDER",
+      "sample_count": 72,
+      "key_metrics": {
+        "macro_f1": 1.0,
+        "primary_accuracy": 1.0,
+        "false_pass_rate": 0.0,
+        "false_alarm_rate": 0.0,
+        "abstention_rate": 0.0,
+        "latency_p50": null,
+        "avg_cost_usd": 0.0
+      }
+    }
+  },
+  "started_at": "2026-11-28T00:48:34.320233+00:00",
+  "finished_at": "2026-11-28T00:48:34.322597+00:00",
+  "release_note": "只有 REAL_PROVIDER 臂可进入发布证据；RULE/FAKE 为基线或工程验证。"
+}

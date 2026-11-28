@@ -1,0 +1,428 @@
+{
+  "experiment_id": "run020-final-rule",
+  "spec": {
+    "experiment_id": "run020-final-rule",
+    "suite": "repair",
+    "dataset": {
+      "dataset_id": "repair-holdout",
+      "version": "v1",
+      "manifest_sha256": "3d4e5b091d146fb1aadde7ff7ae2b9842a2fa7c2addeb88eabff538b7a0364f6",
+      "path": "/Users/dlp--test/Desktop/traceguard/benchmark/datasets/repair-holdout-v1",
+      "holdout": true,
+      "case_count": 24
+    },
+    "arms": [
+      "rule"
+    ],
+    "repeats": 1,
+    "budget_usd": 0.0,
+    "seed": 20261128,
+    "prompt_version": "",
+    "model": ""
+  },
+  "results": [
+    {
+      "experiment_id": "run020-final-rule",
+      "suite": "repair",
+      "arm": "rule",
+      "provenance": "RULE_PROVIDER",
+      "dataset": {
+        "dataset_id": "repair-holdout",
+        "version": "v1",
+        "case_count": 24,
+        "holdout": true,
+        "suite": "repair",
+        "scenarios": [
+          "LOCATOR_TEST_ID_CHANGED",
+          "MULTI_CANDIDATE",
+          "NO_STABLE_CANDIDATE"
+        ],
+        "evaluation_policy": {
+          "repair_success_rate": "可修复样本中给出正确新定位器的比例",
+          "false_repair_rate": "给出修复但定位器错误的比例",
+          "regression_pass_rate": "NOT_MEASURED（需真实回归 Run）",
+          "rollback_rate": "NOT_MEASURED",
+          "human_acceptance_rate": "NOT_MEASURED（无人评审）"
+        }
+      },
+      "status": "COMPLETED",
+      "reason": "",
+      "repeats": 1,
+      "metrics": {
+        "cases": 24,
+        "repair_success_rate": 1.0,
+        "false_repair_rate": 0.0,
+        "regression_pass_rate": null,
+        "rollback_rate": null,
+        "human_acceptance_rate": null,
+        "stability": null,
+        "missed_cases": [],
+        "wrong_cases": []
+      },
+      "sample_count": 24,
+      "samples": [
+        {
+          "case_id": "rp-id-01",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v1"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v1",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-02",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v2"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v2",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-03",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v3"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v3",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-04",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v4"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v4",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-05",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v5"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v5",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-06",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v6"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v6",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-07",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v7"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v7",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-id-08",
+          "scenario_type": "LOCATOR_TEST_ID_CHANGED",
+          "expected": {
+            "accepted": true,
+            "value": "create-submit-v8"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "create-submit-v8",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-01",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-02",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-03",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-04",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-05",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-06",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-07",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-nocand-08",
+          "scenario_type": "NO_STABLE_CANDIDATE",
+          "expected": {
+            "accepted": false,
+            "value": null
+          },
+          "predicted": {
+            "accepted": false,
+            "chosen": null,
+            "reason": "NO_ACCEPTABLE_CANDIDATE"
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-01",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-1"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-1",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-02",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-2"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-2",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-03",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-3"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-3",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-04",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-4"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-4",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-05",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-5"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-5",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-06",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-6"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-6",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-07",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-7"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-7",
+            "reason": ""
+          },
+          "passed": true
+        },
+        {
+          "case_id": "rp-multi-08",
+          "scenario_type": "MULTI_CANDIDATE",
+          "expected": {
+            "accepted": true,
+            "value": "button:创建-8"
+          },
+          "predicted": {
+            "accepted": true,
+            "chosen": "button:创建-8",
+            "reason": ""
+          },
+          "passed": true
+        }
+      ],
+      "estimated_cost_usd": 0.0,
+      "started_at": "2026-11-28T00:48:34.364550+00:00",
+      "finished_at": "2026-11-28T00:48:34.365597+00:00",
+      "environment": {
+        "prompt_version": "",
+        "model": "",
+        "seed": 20261128,
+        "budget_usd": 0.0
+      }
+    }
+  ],
+  "arm_summary": {
+    "rule": {
+      "status": "COMPLETED",
+      "provenance": "RULE_PROVIDER",
+      "sample_count": 24,
+      "key_metrics": {
+        "repair_success_rate": 1.0,
+        "false_repair_rate": 0.0,
+        "latency_p50": null,
+        "avg_cost_usd": null
+      }
+    }
+  },
+  "started_at": "2026-11-28T00:48:34.364550+00:00",
+  "finished_at": "2026-11-28T00:48:34.365597+00:00",
+  "release_note": "只有 REAL_PROVIDER 臂可进入发布证据；RULE/FAKE 为基线或工程验证。"
+}
