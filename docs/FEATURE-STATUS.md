@@ -488,3 +488,35 @@
 | 23×2 真实 Benchmark 重跑 | **NOT_RUN** | 独立部署环境与成本约束；口径已修正并以 Errata 记录历史状态 |
 | 真实 LLM 模型输出路径 | **NOT_RUN** | 本环境无凭据；契约与边界由离线 FakeProvider 覆盖 22 例 |
 | compiler/healed「回放→审核」成功路径 | **PARTIAL** | 入口已接入且可点击；完整多轮回放成功路径未纳入本轮 |
+
+---
+
+# RUN-020 功能状态（2026-11-28，追加；不改写历史条目）
+
+> 口径：VERIFIED = 本轮真实执行证据；PARTIAL = 部分完成/有限场景；BLOCKED = 外部条件阻塞；NOT_RUN = 未执行。
+> 完整报告：`docs/RUN-020-FINAL-REPORT.md`；基准证据：`docs/assets/run020-bench/`。
+
+| 能力 | 状态 | 证据 / 说明 |
+|---|---|---|
+| 统一 AI Runtime（三态 Provider） | **VERIFIED** | `packages/agents/traceguard_agents/ai/`；RULE/FAKE/REAL 互斥；FAKE 生产环境构造即 `rejected`；专项 56 例 |
+| 重试/超时/限流语义 | **VERIFIED** | `RetryPolicy`：Retry-After 优先、全抖动、timeout 最多 1 次、rejected 不重试；15 例 |
+| 结构化输出校验 | **VERIFIED** | 4 类非法（缺字段/多字段/类型错/嵌套枚举）全部拒绝；5 个 Schema 全 `extra=forbid` |
+| 三层预算 + 并发上限 | **VERIFIED** | 单次/单 Run/当日成本；超限 `budget_exhausted` 且**不发起调用**；4 例 |
+| 调用审计（JSONL + DB v15） | **VERIFIED** | 3 次调用 3 行；写失败 fail-closed；审计不含 Prompt/密钥；指纹只存哈希 |
+| AI 观测 API | **VERIFIED** | `/system/ai/{summary,calls,providers}`；viewer 403 / admin 200 / limit>200 → 422 |
+| 自然语言 → TestCase 候选 | **VERIFIED** | `compiler/nl/*`；需求图带 span/confidence；画像定位器白名单；候选恒 DRAFT→回放→PENDING |
+| 歧义阻断（6 阻断 + 1 非阻断） | **VERIFIED** | 未答阻断 → 409 `COMPILE_BLOCKED_BY_AMBIGUITY`；可验证槽位回答后可放行 |
+| 真实回放 ×2 预检 | **VERIFIED** | `catalog.mark_candidate_pending` 拒绝未验证；E2E 2 次 `COMPLETED` 后进审核队列 |
+| 多根因诊断裁决层 | **PARTIAL** | 簇化/独立支持/冲突/5 类弃权/主因排序（15 例）；真实多故障 Run 集成未做 |
+| 诊断 Holdout v3 指标 | **VERIFIED（规则臂）** | 72 样本：macro-F1 1.0 / primary 1.0 / false pass 0 / false alarm 0；**合成数据，不可外推** |
+| Repair PatchContract | **VERIFIED** | 路径白名单/MAX_CHANGES/证据必填/禁止弱化/Oracle 完整性；31 例反例 |
+| Locator 修复 | **VERIFIED** | 只从观测/画像派生；稳定性不降；无候选如实拒绝 |
+| 断言修复 | **PARTIAL** | 计划级：仅同类型 expected 更新 + Oracle 兼容检查；未接入自动审批流 |
+| 统一 Benchmark | **VERIFIED** | registry + manifest 逐条 SHA-256；篡改/删样本/改摘要全部拒绝；三 suite 单一入口 |
+| 真实 LLM 编译臂 | **VERIFIED（负结果）** | 46 调用 / $0.006711；step 0.9014 **低于**规则 0.9294（`docs/assets/run020-bench/run020-real-compiler-v3-compiler`） |
+| E2E 闭环（登录） | **VERIFIED** | 需求→编译×2→Oracle 绑定→稳定回放×3→审批→正式 Run PASSED + 证据（18s） |
+| 前端智能编译工作台 | **PARTIAL** | `/compile` 真实 API 接入；tsc/build 通过；axe/UI 验收未扩展 |
+| 全量后端回归 | **VERIFIED** | 1320 passed / 16 skipped / 0 failed；ruff check/format 通过 |
+| PostgreSQL 16 | **NOT_RUN（本地）** | 16 项 skip；CI Nightly PG job 覆盖，本轮无实跑证据 |
+| CI Benchmark Gate | **PARTIAL** | workflow 已提交；holdout guard 本地验证；dispatch 需 Actions 权限 |
+| Reliability Gate | **BLOCKED** | 无 Actions 写权限；未标记 PASS |
