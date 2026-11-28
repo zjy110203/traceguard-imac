@@ -7,7 +7,7 @@
 > 多根因诊断裁决层（证据簇化 / 独立支持 / 冲突弃权 / 主因排序）；
 > 受控 Repair 契约（路径白名单、证据必填、禁止弱化断言 / 改 Oracle）；
 > 统一 Benchmark（manifest 逐条 SHA-256、三 suite 单一入口、rule/fake/real 分列）。
-> 本地全量 **1321 passed / 16 skipped / 0 failed**；登录与创建两条 E2E 真实闭环 PASSED；
+> 本地全量 **1303 passed / 39 skipped / 0 failed**（skip 全为 PG16 相关）；登录/创建/多根因诊断/修复全链四条 E2E 真实闭环 PASSED；
 > 真实 DeepSeek 编译臂 46 调用 / $0.0067，**step accuracy 0.9014 低于规则 0.9294（负结果照实记录）**。
 > 权威结论：`docs/RUN-020-FINAL-REPORT.md`；基准证据：`docs/assets/run020-bench/`。
 > PG16 本地 NOT_RUN（16 skip）；CI 真实 LLM Secret 与 Reliability Gate 仍 BLOCKED。

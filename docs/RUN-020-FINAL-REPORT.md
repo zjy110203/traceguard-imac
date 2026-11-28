@@ -2,7 +2,7 @@
 
 > 分支：`workbuddy/run019-product-completion`
 > 起始 HEAD：`48cb866`（RUN-020-PREPARATION 回填）
-> 代码交付 HEAD：`9d0cbc4`（其后仅 README/报告回填提交 `9771e4e`、`a375d9a`，无代码变更）
+> 代码交付 HEAD：`cf88065`（其后仅 README/报告回填提交，无代码变更）
 > 报告口径：**只写实际执行过的结果**。`PASS` / `PARTIAL` / `FAIL` / `BLOCKED` / `NOT_RUN` 严格区分，
 > 0 分母指标显示 `NOT_MEASURED`，负结果照实写。
 
@@ -14,7 +14,7 @@
 |---|---|
 | 分支 | `workbuddy/run019-product-completion`（沿用 RUN-019 交付分支，未切换历史分支） |
 | 起始 HEAD | `48cb866` |
-| 代码交付 HEAD | `9d0cbc4`（其后仅文档回填：`9771e4e`、`a375d9a`） |
+| 代码交付 HEAD | `cf88065`（其后仅文档回填） |
 | 工作区 | 全部改动已提交；`git status --porcelain` 为空 |
 | main | 未合并、未改写、未强推 |
 
@@ -25,10 +25,10 @@
 | WP0 | 现状盘点（以源码为准，不假定 RUN-019 数字） | **PASS** | 本报告 §3 |
 | WP1 | 统一 AI Runtime + 三态 Provider + 重试/校验/预算/审计/降级 | **PASS** | `packages/agents/traceguard_agents/ai/*`、`db.py` v15 |
 | WP2 | 自然语言需求 → 可执行 TestCase 候选 | **PASS（核心）** | `compiler/nl/*`、`services/compiler_service.py`、`routers/intelligence.py` |
-| WP3 | 多根因 Diagnosis（簇化/独立支持/冲突/弃权/主因排序） | **PARTIAL** | `evidence/diagnosis/multifault.py`、`diagnosis_service.py` |
-| WP4 | 受控 Repair（PatchContract / locator / assertion 计划） | **PARTIAL** | `healing/patch_contract.py`、`locator_repair.py`、`assertion_repair.py`、`repair_service.py` |
+| WP3 | 多根因 Diagnosis（簇化/独立支持/冲突/弃权/主因排序） | **PASS（限定）** | `evidence/diagnosis/multifault.py`、`diagnosis_service.py` |
+| WP4 | 受控 Repair（契约 / 计划 / 沙箱 / 审批 / 晋升 / 回归 / 回滚） | **PASS（限定）** | `healing/patch_contract.py`、`locator_repair.py`、`assertion_repair.py`、`repair_service.py` |
 | WP5 | 统一 Benchmark（registry/manifest/metrics/CLI/CI job） | **PASS** | `benchmark/traceguard_benchmark/{registry,metrics,unified}.py`、`scripts/run020_benchmark.py` |
-| WP6 | 端到端闭环（真实浏览器 + 真实 DB） | **PASS（登录 + 创建两条链路）** | `tests/e2e/test_run020_nl_loop.py`、`test_run020_nl_create_loop.py` |
+| WP6 | 端到端闭环（真实浏览器 + 真实 DB） | **PASS（四条链路）** | `tests/e2e/test_run020_nl_loop.py`、`test_run020_nl_create_loop.py`、`test_run020_multi_root_diagnosis.py`、`test_run020_repair_loop.py` |
 | WP7 | 前端智能编译工作台 + AI 运行态 | **PARTIAL** | `apps/web/src/views/CompileView.vue`、`router.ts`、`api.ts` |
 | WP8 | 安全与可靠性（注入/权限/审计/隔离） | **PASS（本轮范围）** | `tests/integration/test_ai_api_run020.py`、`tests/unit/test_ai_runtime_run020.py` |
 | WP9 | 全面测试 | **PASS（本地）** | 见 §14–§18 |
@@ -46,14 +46,23 @@
 | DB | 迁移到 v14 | v15 `tg_llm_call`、v16 `tg_bench_sample` |
 | 前端 | 无自然语言编译入口 | 新增 `/compile` 工作台 |
 
+### 3.1 本轮发现并修复的既有缺陷（不是新功能）
+
+| 缺陷 | 真实影响 | 修复 |
+|---|---|---|
+| `diff_allowed()` 无法匹配带下标的真实路径 | 任何 `steps[3].target` 形式的修复补丁都会被判 `FORBIDDEN_CHANGE_PATH`（LLM 修复建议在默认关闭时未暴露） | 归一化 `steps[N]` → `steps[]` 再比对模板；补 4 条回归断言 |
+| LLM 步骤"追加式合并" | 出现"断言之后再填表"，真实臂 step accuracy 0.7789（低于规则） | 合并插入 assert 之前、按 (action,target) 去重；提升到 0.9014 |
+| 候选预检无法执行 DRAFT | 无法实现"通过真实回放才进审核队列" | 仅对 `compiler_flow` + sandbox 放行 DRAFT；正式 Run 仍要求 APPROVED |
+| 浏览器在主线程挂起 event loop | 后续 `asyncio.run` 测试连锁报错（TeamFlow 9 例 error） | E2E 把执行放到工作线程，与生产 API 线程池一致 |
+
 ## 4. 新增 / 修改 / 删除统计
 
 `git diff --shortstat 48cb866..{head}`：**79 files changed, 21044 insertions(+), 17 deletions(-)**。
 
 | 类型 | 数量 | 说明 |
 |---|---|---|
-| 新增（A） | 63 | AI Runtime 14、NL 编译器 8、诊断 1、修复 3、Benchmark 3、数据集 3 套、脚本 3、测试 13、前端 1、CI 1、文档/证据 5、画像 1 |
-| 修改（M） | 17 | 路由/服务/配置/迁移/执行门禁/前端壳/环境示例/功能状态 |
+| 新增（A） | 65 | AI Runtime 14、NL 编译器 8、诊断 1、修复 3、Benchmark 3、数据集 3 套、脚本 3、测试 13、前端 1、CI 1、文档/证据 5、画像 1 |
+| 修改（M） | 20 | 路由/服务/配置/迁移/执行门禁/前端壳/环境示例/功能状态 |
 | 删除（D） | 0 | 未删除任何既有模块、测试或历史证据 |
 
 插入量主要来自冻结数据集（46+72+24 条 JSONL）与基准逐样本结果（`docs/assets/run020-bench`）。
@@ -125,7 +134,9 @@ SQLite 与 PostgreSQL 共用 DDL；本轮本地只验证 SQLite，PG16 由 CI Ni
 | 5 类弃权原因 | PASS | `test_no_evidence_abstains` / `test_time_unaligned_support_abstains` / `test_all_duplicate_support_abstains` |
 | 主因排序可复算 | PASS | `test_primary_cause_prefers_product_mechanism` / `test_ordering_is_deterministic` |
 | 接入既有诊断文档 | PASS（附加层） | `diagnosis_service._multifault_block`；既有诊断回归 58 例通过 |
-| 多根因真实 Run 集成 | **NOT_RUN** | 需要真实多故障注入场景；本轮用 holdout 规则的证据→机制管线验证 |
+| 真实故障 Run 产出 multifault | **PASS** | `tests/e2e/test_run020_multi_root_diagnosis.py`：TF-API-001 + TF-UI-001 真实执行 → 证据成簇、主因 API、不弃权 |
+| 真实证据上的双根因裁决 | **PASS** | 同一 Run 的真实 5xx 证据 + 真实 DOM 证据分别支撑 API/LOCATOR → 两因并存、主因 API、无冲突、独立支持各 1 |
+| 产品自身单 Run 产出两个独立确认根因 | **NOT_REPRODUCIBLE** | TeamFlow 故障目录的复合项仍是"一因一果"；不伪造第二根因，改在裁决层用真实证据验证 |
 
 ## 10. Repair 功能验收
 
@@ -138,7 +149,9 @@ SQLite 与 PostgreSQL 共用 DDL；本轮本地只验证 SQLite，PG16 由 CI Ni
 | Locator 修复只从观测/画像派生，稳定性不降 | PASS | `test_locator_repair_*`（6 例） |
 | 断言修复只允许同类型 expected 更新 | PASS（计划级） | `test_assertion_repair_*`（6 例，含 Oracle 不兼容） |
 | LLM 补丁先过契约 | PASS | `RepairService._llm_patch_proposal`；未配凭据时 `called=False` |
-| 自动拒绝 / 误修复回滚 | **NOT_RUN（沿用既有生命周期）** | 既有 `repair_service` 已有 sandbox→regression→rollback；本轮未新增自动回滚触发测试 |
+| 修复全链（真实浏览器 + 队列 Worker） | **PASS** | `tests/e2e/test_run020_repair_loop.py`：故障→失败 Run→诊断→DOM 候选→契约→沙箱 PASSED→审批→晋升 v2→回归 PASSED→回滚 v1（35s） |
+| 候选来自真实 DOM 产物（非画像/猜测） | **PASS** | DOM artifact 解析 data-testid + 相似度限域（≥0.6）；`candidate_source=run_dom` |
+| 误修复自动回滚（回归 FAILED → 自动 ROLLED_BACK） | **NOT_RUN** | 本轮验证人工回滚；自动触发属 RUN-021 |
 
 ## 11. Benchmark 数据与指标
 
@@ -187,21 +200,36 @@ SQLite 与 PostgreSQL 共用 DDL；本轮本地只验证 SQLite，PG16 由 CI Ni
 3. 稳定性回放 ×3 → `STABLE_PASS`，3 次 verdict 全 `PASSED`；
 4. 审批 → 正式 Run `PASSED`，证据中存在独立状态查询 `state_query:/api/state/projects`。
 
-两条链路合计覆盖：表单填写、跳转后断言、UI 断言、业务状态断言、Oracle 绑定、稳定性门禁、正式执行。
+第三条链路 `tests/e2e/test_run020_multi_root_diagnosis.py`（5s）：双故障注入 → 真实 Run FAILED →
+诊断文档 `multifault` 成簇且主因 API；再用该 Run 的**真实** 5xx/DOM 证据构造 API/LOCATOR 双假设，
+裁决层输出两因并存、主因 API、无冲突。
+
+第四条链路 `tests/e2e/test_run020_repair_loop.py`（35s，**修复全链**）：
+
+1. 无故障编译审批 v1 → 注入 `TF-LOC-001`（提交按钮 test_id 变更）→ 正式 Run 失败（Locator 超时）；
+2. 真实证据诊断 → `patch_plan` 从 **DOM 产物**提取 `create-submit-v2`（相似度 0.897，限域 0.6）；
+3. PatchContract 通过 → 沙箱真实回放 **PASSED** → 人工审批 → 晋升 v2；
+4. 回归验证 **PASSED**（故障仍激活）→ 回滚 v1，历史版本均保留。
+
+四条链路合计覆盖：表单/跳转/UI 断言/业务状态断言、Oracle 绑定、稳定性门禁、故障注入、多根因裁决、
+受控修复、沙箱、审批、晋升、回归、回滚。
 
 ## 13. Backend 测试结果
 
 | 范围 | 结果 |
 |---|---|
-| 全量 `pytest -q` | **1321 passed / 16 skipped / 0 failed**（497s）；16 skip 全部为 PG 专项（无 `TG_TEST_POSTGRES_URL`） |
-| 新增测试 | 176 项（AI Runtime 56 / 编译器 38 / 诊断 15 / 修复 35 / Benchmark 12 / API 与审计 13 / E2E 1 / 安全 7） |
+| 全量 `pytest -q` | **1303 passed / 39 skipped / 0 failed**（470s）；39 skip **全部**为 PostgreSQL 16 相关（本机 PG 未运行：`test_postgres_*`、fencing/fenced-reentry/artifact-GC-multiprocess/ops-toolkit） |
+| 新增测试 | 181 项（AI Runtime 56 / 编译器 38 / 诊断 15 / 修复 39 / Benchmark 12 / API 与审计 13 / E2E 4 / 安全 7） |
 | 既有回归 | 1144 项基线全部通过（诊断/编译/修复/执行/权限/前端契约零回归） |
 | `ruff check` | PASS（320 files） |
 | `ruff format --check` | PASS |
 
 ## 14. PostgreSQL 16 测试结果
 
-**NOT_RUN（本地）**：`TG_TEST_POSTGRES_URL` 未配置，16 个 PG 专项全部 skip（不是通过）。
+**NOT_RUN（本地）**：本机 PostgreSQL 未运行，**39** 个 PG 相关用例全部 skip（不是通过），
+包括 `test_postgres_parity/platform/workspace`（16）、fencing/fenced-reentry/audit（11）、
+artifact GC 多进程（6）、ops toolkit（1）等。上一轮（本机 PG 55432 在线时）其中 23 项曾真实通过，
+本轮因环境变化重新变为 skip —— 不据此宣称 PG16 通过。
 CI Nightly 的 `postgres` job 使用 PG16 service container；本轮新增迁移 v15/v16 与 PG 兼容 DDL，
 但**没有**本轮 PG16 实跑证据。→ 列 `NOT_RUN`，不冒充 PASS。
 
@@ -253,12 +281,11 @@ base 引用缺失 → exit 2（不静默通过）。
 ## 20. 未完成事项
 
 1. 真实 PG16 专项（本地无 PG）→ 由 CI Nightly 覆盖，本轮 NOT_RUN；
-2. 真实多故障 Run 的诊断集成测试（WP3-T4）→ 未写；
-3. Repair 自动拒绝/回滚的端到端反例（WP4-T4）→ 沿用既有生命周期，未新增测试；
-4. e2e 创建项目链路（业务状态断言）→ 未做；
-5. 新页面 UI Acceptance / axe → 未跑；
-6. LLM 修复臂 benchmark → 未实现（显式 NOT_IMPLEMENTED）；
-7. 前端 Benchmark 对比视图接入新数据集 → 未做。
+2. 误修复自动回滚（晋升后回归 FAILED → 自动 ROLLED_BACK）→ 未触发；本轮验证人工回滚链路；
+3. 产品单 Run 内两个独立确认根因 → TeamFlow 故障目录不可复现（已用真实证据双假设替代，不伪造）；
+4. 新页面 UI Acceptance / axe → 未跑；
+5. LLM 修复臂 benchmark → 未实现（显式 NOT_IMPLEMENTED）；
+6. 前端 Benchmark 对比视图接入新数据集 → 未做。
 
 ## 21. BLOCKED 项与解除方式
 
@@ -293,8 +320,8 @@ base 引用缺失 → exit 2（不静默通过）。
 ## 24. Git 提交列表
 
 ```
-a375d9a RUN-020: README/报告回填最终全量结果（仅文档）
-9771e4e RUN-020 FINAL: 明确代码交付 HEAD 与报告回填提交（仅文档）
+cf88065 RUN-020 WP3/WP6: 真实多根因诊断 + 修复全链 E2E，并修复浏览器线程泄漏
+4c1cb40 RUN-020 WP4: 修复契约支持整对象路径 + 修复 diff_allowed 下标匹配缺陷
 9d0cbc4 RUN-020 WP6: 创建项目链路 E2E（UI + 业务状态断言全闭环）
 57decf6 RUN-020 FINAL: 真实 E2E 闭环 + 最终报告 + 功能状态
 c4b10a2 RUN-020 WP5/WP10: 统一 AI Benchmark + CI 门禁

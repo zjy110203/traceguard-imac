@@ -507,7 +507,10 @@
 | 自然语言 → TestCase 候选 | **VERIFIED** | `compiler/nl/*`；需求图带 span/confidence；画像定位器白名单；候选恒 DRAFT→回放→PENDING |
 | 歧义阻断（6 阻断 + 1 非阻断） | **VERIFIED** | 未答阻断 → 409 `COMPILE_BLOCKED_BY_AMBIGUITY`；可验证槽位回答后可放行 |
 | 真实回放 ×2 预检 | **VERIFIED** | `catalog.mark_candidate_pending` 拒绝未验证；登录/创建两条 E2E 均 2 次 `COMPLETED` 后进审核队列 |
-| 多根因诊断裁决层 | **PARTIAL** | 簇化/独立支持/冲突/5 类弃权/主因排序（15 例）；真实多故障 Run 集成未做 |
+| 多根因诊断裁决层 | **VERIFIED** | 簇化/独立支持/冲突/5 类弃权/主因排序（15 例）；真实双故障 Run → `multifault` 成簇、主因 API |
+| 真实证据双根因裁决 | **VERIFIED** | 真实 5xx + DOM 证据分别支撑 API/LOCATOR → 两因并存、主因 API、无冲突、独立支持各 1 |
+| Repair 全链（故障→修复→晋升→回归→回滚） | **VERIFIED** | TF-LOC-001 → 失败 Run → DOM 候选 → 契约 → 沙箱 PASSED → 审批 → v2 → 回归 PASSED → 回滚 v1（35s） |
+| 修复补丁路径匹配缺陷 | **FIXED** | `diff_allowed` 归一化 `steps[N]`；此前所有带下标路径被误判 FORBIDDEN_CHANGE_PATH |
 | 诊断 Holdout v3 指标 | **VERIFIED（规则臂）** | 72 样本：macro-F1 1.0 / primary 1.0 / false pass 0 / false alarm 0；**合成数据，不可外推** |
 | Repair PatchContract | **VERIFIED** | 路径白名单/MAX_CHANGES/证据必填/禁止弱化/Oracle 完整性；31 例反例 |
 | Locator 修复 | **VERIFIED** | 只从观测/画像派生；稳定性不降；无候选如实拒绝 |
@@ -516,7 +519,7 @@
 | 真实 LLM 编译臂 | **VERIFIED（负结果）** | 46 调用 / $0.006711；step 0.9014 **低于**规则 0.9294（`docs/assets/run020-bench/run020-real-compiler-v3-compiler`） |
 | E2E 闭环（登录 + 创建） | **VERIFIED** | 两条链路均 需求→编译×2→Oracle 绑定→稳定回放×3→审批→正式 Run PASSED；创建链路含 `state_query` 业务状态证据（18s / 19s） |
 | 前端智能编译工作台 | **PARTIAL** | `/compile` 真实 API 接入；tsc/build 通过；axe/UI 验收未扩展 |
-| 全量后端回归 | **VERIFIED** | 1321 passed / 16 skipped / 0 failed；ruff check/format 通过 |
-| PostgreSQL 16 | **NOT_RUN（本地）** | 16 项 skip；CI Nightly PG job 覆盖，本轮无实跑证据 |
+| 全量后端回归 | **VERIFIED** | 1303 passed / 39 skipped / 0 failed（39 skip 全为 PG16 相关，本机 PG 未运行）；ruff check/format 通过 |
+| PostgreSQL 16 | **NOT_RUN（本地）** | 39 项 PG 相关 skip（本机 PG 未运行）；CI Nightly PG job 覆盖，本轮无实跑证据 |
 | CI Benchmark Gate | **PARTIAL** | workflow 已提交；holdout guard 本地验证；dispatch 需 Actions 权限 |
 | Reliability Gate | **BLOCKED** | 无 Actions 写权限；未标记 PASS |
