@@ -506,7 +506,7 @@
 | AI 观测 API | **VERIFIED** | `/system/ai/{summary,calls,providers}`；viewer 403 / admin 200 / limit>200 → 422 |
 | 自然语言 → TestCase 候选 | **VERIFIED** | `compiler/nl/*`；需求图带 span/confidence；画像定位器白名单；候选恒 DRAFT→回放→PENDING |
 | 歧义阻断（6 阻断 + 1 非阻断） | **VERIFIED** | 未答阻断 → 409 `COMPILE_BLOCKED_BY_AMBIGUITY`；可验证槽位回答后可放行 |
-| 真实回放 ×2 预检 | **VERIFIED** | `catalog.mark_candidate_pending` 拒绝未验证；E2E 2 次 `COMPLETED` 后进审核队列 |
+| 真实回放 ×2 预检 | **VERIFIED** | `catalog.mark_candidate_pending` 拒绝未验证；登录/创建两条 E2E 均 2 次 `COMPLETED` 后进审核队列 |
 | 多根因诊断裁决层 | **PARTIAL** | 簇化/独立支持/冲突/5 类弃权/主因排序（15 例）；真实多故障 Run 集成未做 |
 | 诊断 Holdout v3 指标 | **VERIFIED（规则臂）** | 72 样本：macro-F1 1.0 / primary 1.0 / false pass 0 / false alarm 0；**合成数据，不可外推** |
 | Repair PatchContract | **VERIFIED** | 路径白名单/MAX_CHANGES/证据必填/禁止弱化/Oracle 完整性；31 例反例 |
@@ -514,7 +514,7 @@
 | 断言修复 | **PARTIAL** | 计划级：仅同类型 expected 更新 + Oracle 兼容检查；未接入自动审批流 |
 | 统一 Benchmark | **VERIFIED** | registry + manifest 逐条 SHA-256；篡改/删样本/改摘要全部拒绝；三 suite 单一入口 |
 | 真实 LLM 编译臂 | **VERIFIED（负结果）** | 46 调用 / $0.006711；step 0.9014 **低于**规则 0.9294（`docs/assets/run020-bench/run020-real-compiler-v3-compiler`） |
-| E2E 闭环（登录） | **VERIFIED** | 需求→编译×2→Oracle 绑定→稳定回放×3→审批→正式 Run PASSED + 证据（18s） |
+| E2E 闭环（登录 + 创建） | **VERIFIED** | 两条链路均 需求→编译×2→Oracle 绑定→稳定回放×3→审批→正式 Run PASSED；创建链路含 `state_query` 业务状态证据（18s / 19s） |
 | 前端智能编译工作台 | **PARTIAL** | `/compile` 真实 API 接入；tsc/build 通过；axe/UI 验收未扩展 |
 | 全量后端回归 | **VERIFIED** | 1320 passed / 16 skipped / 0 failed；ruff check/format 通过 |
 | PostgreSQL 16 | **NOT_RUN（本地）** | 16 项 skip；CI Nightly PG job 覆盖，本轮无实跑证据 |

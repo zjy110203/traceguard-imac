@@ -28,7 +28,7 @@
 | WP3 | 多根因 Diagnosis（簇化/独立支持/冲突/弃权/主因排序） | **PARTIAL** | `evidence/diagnosis/multifault.py`、`diagnosis_service.py` |
 | WP4 | 受控 Repair（PatchContract / locator / assertion 计划） | **PARTIAL** | `healing/patch_contract.py`、`locator_repair.py`、`assertion_repair.py`、`repair_service.py` |
 | WP5 | 统一 Benchmark（registry/manifest/metrics/CLI/CI job） | **PASS** | `benchmark/traceguard_benchmark/{registry,metrics,unified}.py`、`scripts/run020_benchmark.py` |
-| WP6 | 端到端闭环（真实浏览器 + 真实 DB） | **PASS（登录链路）** | `tests/e2e/test_run020_nl_loop.py` |
+| WP6 | 端到端闭环（真实浏览器 + 真实 DB） | **PASS（登录 + 创建两条链路）** | `tests/e2e/test_run020_nl_loop.py`、`test_run020_nl_create_loop.py` |
 | WP7 | 前端智能编译工作台 + AI 运行态 | **PARTIAL** | `apps/web/src/views/CompileView.vue`、`router.ts`、`api.ts` |
 | WP8 | 安全与可靠性（注入/权限/审计/隔离） | **PASS（本轮范围）** | `tests/integration/test_ai_api_run020.py`、`tests/unit/test_ai_runtime_run020.py` |
 | WP9 | 全面测试 | **PASS（本地）** | 见 §14–§18 |
@@ -178,7 +178,16 @@ SQLite 与 PostgreSQL 共用 DDL；本轮本地只验证 SQLite，PG16 由 CI Ni
 6. 正式 Run → `COMPLETED` + **`PASSED`**（由 Oracle 判定）+ 产生证据；
 7. 来源血缘：`source_origin=compiler_flow`、`source_ref=nlcompile:*`、`preflight.executable=true`。
 
-运行耗时约 18s；本轮 **PASS**。局限：只覆盖登录链路；创建项目（含业务状态断言）未做 E2E 稳定性回放。
+运行耗时约 18s。
+
+第二条链路 `tests/e2e/test_run020_nl_create_loop.py`（创建项目，19s）：
+
+1. 需求「用户可以创建项目。」→ 编译 ×2 真实回放 → PENDING；
+2. 两条断言（UI 成功横幅 + `business_state` count≥1）分别审批并绑定；
+3. 稳定性回放 ×3 → `STABLE_PASS`，3 次 verdict 全 `PASSED`；
+4. 审批 → 正式 Run `PASSED`，证据中存在独立状态查询 `state_query:/api/state/projects`。
+
+两条链路合计覆盖：表单填写、跳转后断言、UI 断言、业务状态断言、Oracle 绑定、稳定性门禁、正式执行。
 
 ## 13. Backend 测试结果
 
