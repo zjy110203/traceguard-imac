@@ -2,7 +2,7 @@
 
 > 分支：`workbuddy/run019-product-completion`
 > 起始 HEAD：`48cb866`（RUN-020-PREPARATION 回填）
-> 最终 HEAD：见 §24（提交列表最后一行的 SHA）
+> 最终 HEAD：`57decf6`
 > 报告口径：**只写实际执行过的结果**。`PASS` / `PARTIAL` / `FAIL` / `BLOCKED` / `NOT_RUN` 严格区分，
 > 0 分母指标显示 `NOT_MEASURED`，负结果照实写。
 
@@ -14,7 +14,7 @@
 |---|---|
 | 分支 | `workbuddy/run019-product-completion`（沿用 RUN-019 交付分支，未切换历史分支） |
 | 起始 HEAD | `48cb866` |
-| 最终 HEAD | §24 最后一个提交 |
+| 最终 HEAD | `57decf6` |
 | 工作区 | 全部改动已提交；`git status --porcelain` 为空 |
 | main | 未合并、未改写、未强推 |
 
@@ -48,11 +48,15 @@
 
 ## 4. 新增 / 修改 / 删除统计
 
-以 `git diff --stat 48cb866..HEAD` 为准（见 §24 提交后的最终数字）：
+`git diff --shortstat 48cb866..{head}`：**79 files changed, 21044 insertions(+), 17 deletions(-)**。
 
-- 新增文件：AI Runtime 14 个、NL 编译器 8 个、诊断 1 个、修复 3 个、Benchmark 3 个 + 3 个数据集、脚本 3 个、测试 13 个、前端 1 个、CI 1 个；
-- 修改文件：16 个（路由/服务/配置/迁移/执行门禁/前端壳）；
-- 删除文件：0 个（未删除任何既有模块、测试或历史证据）。
+| 类型 | 数量 | 说明 |
+|---|---|---|
+| 新增（A） | 62 | AI Runtime 14、NL 编译器 8、诊断 1、修复 3、Benchmark 3、数据集 3 套、脚本 3、测试 13、前端 1、CI 1、文档/证据 5、画像 1 |
+| 修改（M） | 17 | 路由/服务/配置/迁移/执行门禁/前端壳/环境示例/功能状态 |
+| 删除（D） | 0 | 未删除任何既有模块、测试或历史证据 |
+
+插入量主要来自冻结数据集（46+72+24 条 JSONL）与基准逐样本结果（`docs/assets/run020-bench`）。
 
 ## 5. 新增 API 与 Schema
 
@@ -279,7 +283,16 @@ base 引用缺失 → exit 2（不静默通过）。
 
 ## 24. Git 提交列表
 
-见 `git log --oneline 48cb866..HEAD`（提交按 WP 边界组织，每个提交含代码 + 测试 + 文档）。
+```
+57decf6 RUN-020 FINAL: 真实 E2E 闭环 + 最终报告 + 功能状态
+c4b10a2 RUN-020 WP5/WP10: 统一 AI Benchmark + CI 门禁
+dabe6a3 RUN-020 WP3: 多根因诊断裁决层（簇化/独立支持/冲突/弃权/主因排序）
+12d0b56 RUN-020 WP2/WP4: 自然语言编译器 + 受控修复契约
+b24717b RUN-020 WP1: 统一 AI Runtime（三态 Provider / 重试 / 结构化校验 / 三层预算 / 调用审计）
+48cb866 RUN-020-PREPARATION: 回填文档提交的 CI 结果（PR #116 / Nightly #69）
+```
+
+提交按工作包边界组织；每个提交都包含对应代码 + 测试 + 说明。未创建 PR、未合并 main、未强推。
 
 ## 25. 后续 RUN-021 建议
 
