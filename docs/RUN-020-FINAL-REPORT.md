@@ -2,7 +2,7 @@
 
 > 分支：`workbuddy/run019-product-completion`
 > 起始 HEAD：`48cb866`（RUN-020-PREPARATION 回填）
-> 代码交付 HEAD：`57decf6`（其后仅报告回填提交 `b13574c`，无代码变更）
+> 代码交付 HEAD：`9d0cbc4`（其后仅 README/报告回填提交 `9771e4e`、`a375d9a`，无代码变更）
 > 报告口径：**只写实际执行过的结果**。`PASS` / `PARTIAL` / `FAIL` / `BLOCKED` / `NOT_RUN` 严格区分，
 > 0 分母指标显示 `NOT_MEASURED`，负结果照实写。
 
@@ -14,7 +14,7 @@
 |---|---|
 | 分支 | `workbuddy/run019-product-completion`（沿用 RUN-019 交付分支，未切换历史分支） |
 | 起始 HEAD | `48cb866` |
-| 代码交付 HEAD | `57decf6`（报告回填：`b13574c`） |
+| 代码交付 HEAD | `9d0cbc4`（其后仅文档回填：`9771e4e`、`a375d9a`） |
 | 工作区 | 全部改动已提交；`git status --porcelain` 为空 |
 | main | 未合并、未改写、未强推 |
 
@@ -52,7 +52,7 @@
 
 | 类型 | 数量 | 说明 |
 |---|---|---|
-| 新增（A） | 62 | AI Runtime 14、NL 编译器 8、诊断 1、修复 3、Benchmark 3、数据集 3 套、脚本 3、测试 13、前端 1、CI 1、文档/证据 5、画像 1 |
+| 新增（A） | 63 | AI Runtime 14、NL 编译器 8、诊断 1、修复 3、Benchmark 3、数据集 3 套、脚本 3、测试 13、前端 1、CI 1、文档/证据 5、画像 1 |
 | 修改（M） | 17 | 路由/服务/配置/迁移/执行门禁/前端壳/环境示例/功能状态 |
 | 删除（D） | 0 | 未删除任何既有模块、测试或历史证据 |
 
@@ -293,7 +293,9 @@ base 引用缺失 → exit 2（不静默通过）。
 ## 24. Git 提交列表
 
 ```
-b13574c RUN-020 FINAL: 报告回填最终 HEAD 与差异统计（仅文档）
+a375d9a RUN-020: README/报告回填最终全量结果（仅文档）
+9771e4e RUN-020 FINAL: 明确代码交付 HEAD 与报告回填提交（仅文档）
+9d0cbc4 RUN-020 WP6: 创建项目链路 E2E（UI + 业务状态断言全闭环）
 57decf6 RUN-020 FINAL: 真实 E2E 闭环 + 最终报告 + 功能状态
 c4b10a2 RUN-020 WP5/WP10: 统一 AI Benchmark + CI 门禁
 dabe6a3 RUN-020 WP3: 多根因诊断裁决层（簇化/独立支持/冲突/弃权/主因排序）
