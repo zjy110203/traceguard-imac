@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import difflib
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -110,6 +111,43 @@ def candidates_from_observed(
     return out
 
 
+def candidates_from_test_ids(
+    test_ids: list[str],
+    *,
+    current_value: str,
+    min_similarity: float = 0.6,
+    stability_score: float = 0.85,
+) -> list[LocatorCandidate]:
+    """从真实 DOM 观测到的 data-testid 派生候选，并按"与旧定位值的相似度"限域。
+
+    只按相似度过滤是必要的：DOM 里有几十个 test_id，若不限域会把"页面上随便一个
+    稳定元素"当成修复目标（那是猜，不是修复）。阈值默认 0.6，宁缺毋滥。
+    """
+    out: list[LocatorCandidate] = []
+    for tid in dict.fromkeys(str(t).strip() for t in test_ids):
+        if not tid or tid == current_value:
+            continue
+        ratio = difflib.SequenceMatcher(None, current_value, tid).ratio()
+        if ratio < min_similarity:
+            continue
+        out.append(
+            LocatorCandidate(
+                strategy="test_id",
+                value=tid,
+                stability_score=stability_score,
+                source="dom_observation",
+            )
+        )
+    out.sort(
+        key=lambda c: (
+            -c.stability_score,
+            -difflib.SequenceMatcher(None, current_value, c.value).ratio(),
+            c.value,
+        )
+    )
+    return out
+
+
 def plan_locator_repair(
     base: TestCaseVersion,
     step_id: str,
@@ -136,17 +174,18 @@ def plan_locator_repair(
             rejected.append({**candidate.to_dict(), "reason": "NO_CHANGE"})
             continue
         patch_set = {
+            # 使用"整对象替换"路径：与既有 Repair 补丁应用器（steps[N].target）同构，
+            # 避免细粒度路径被既有白名单/应用器误判。
             "changes": [
                 {
-                    "path": f"steps[{_index_of(base, step_id)}].target.value",
-                    "value": candidate.value,
+                    "path": f"steps[{_index_of(base, step_id)}].target",
+                    "value": {
+                        "strategy": candidate.strategy,
+                        "value": candidate.value,
+                        "stability_score": candidate.stability_score,
+                    },
                     "reason": "locator 失效：按观测到的同语义元素修复",
-                },
-                {
-                    "path": f"steps[{_index_of(base, step_id)}].target.strategy",
-                    "value": candidate.strategy,
-                    "reason": "定位策略随新元素更新",
-                },
+                }
             ],
             "evidence_refs": list(evidence_refs),
             "rationale": f"步骤 {step_id} 定位器修复（{step.target.strategy}={step.target.value}）",

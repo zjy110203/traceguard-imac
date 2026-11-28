@@ -6,6 +6,7 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from traceguard_contracts.models import TestCaseVersion
@@ -55,15 +56,28 @@ def oracle_integrity_ok(base: TestCaseVersion, candidate: TestCaseVersion) -> bo
 
 
 def diff_allowed(diff: list[dict[str, Any]]) -> bool:
-    """Diff 只允许非业务语义字段；禁止触及 assertion / oracle / business。"""
+    """Diff 只允许非业务语义字段；禁止触及 assertion / oracle / business。
+
+    RUN-020 修复：真实变更路径是带下标的（``steps[3].target``），而白名单是模板
+    （``steps[].target``）。旧实现用 ``startswith(a.replace("[]",""))`` 永远匹配不上
+    下标路径，导致"合法的定位器修复"被误判为 `FORBIDDEN_CHANGE_PATH`。
+    这里把下标归一化为 ``[]`` 再比对，模板语义不变、实际路径可用。
+    """
     for d in diff:
         path = str(d.get("path", ""))
         low = path.lower()
         if any(k in low for k in FORBIDDEN_DIFF_KEYWORDS):
             return False
-        if path in ALLOWED_DIFF_FIELDS:
-            continue
-        if any(path.startswith(a.replace("[]", "")) for a in ALLOWED_DIFF_FIELDS):
-            continue
-        return False
+        normalized = re.sub(r"steps\[\d+\]", "steps[]", path)
+        allowed = False
+        for template in ALLOWED_DIFF_FIELDS:
+            if (
+                normalized == template
+                or normalized.startswith(template + ".")
+                or normalized.startswith(template + "[")
+            ):
+                allowed = True
+                break
+        if not allowed:
+            return False
     return True

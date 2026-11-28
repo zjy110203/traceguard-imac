@@ -14,6 +14,7 @@
 
 from __future__ import annotations
 
+import re
 import time
 from typing import Any
 
@@ -34,12 +35,12 @@ logger = get_logger("traceguard.service.repair")
 RULE_SOURCE_CONTRACTS: dict[str, dict[str, Any]] = {
     "locator-fixture": {
         "description": "仅允许修改步骤定位器/等待/动作配置（steps[].target|value|action_config）",
-        "path_suffixes": ("target", "value", "action_config"),
+        "path_suffixes": ("target", "target.value", "target.strategy", "value", "action_config"),
         "max_changes": 8,
     },
     "llm-repair-fallback": {
         "description": "LLM Advisor 未成功返回时的确定性回退规则（同样只允许步骤定位/等待/动作配置）",
-        "path_suffixes": ("target", "value", "action_config"),
+        "path_suffixes": ("target", "target.value", "target.strategy", "value", "action_config"),
         "max_changes": 12,
     },
 }
@@ -472,6 +473,55 @@ class RepairService:
             )
         return out
 
+    def observed_elements_from_run(
+        self, run_id: str, *, step_id: str | None = None, max_artifacts: int = 12
+    ) -> list[dict[str, Any]]:
+        """从真实 Run 的 DOM 产物里提取 data-testid（修复候选的**唯一**观测来源）。
+
+        - 只读已落库的证据与产物，不重新打开浏览器、不访问网络；
+        - 产物解码失败/缺失 → 跳过并留痕，绝不编造元素；
+        - 返回结构可直接喂给 ``candidates_from_observed``。
+        """
+        test_ids: list[str] = []
+        read_artifacts = 0
+        for ev in self.rt.evidence.list(run_id=run_id, limit=500):
+            if getattr(ev, "source_type", "") != "browser":
+                continue
+            content = getattr(ev, "content", None) or {}
+            if str(content.get("kind")) != "dom":
+                continue
+            if step_id and str(content.get("step_id")) != step_id:
+                continue
+            artifact = content.get("artifact") or {}
+            artifact_id = str(
+                artifact.get("artifact_id") or getattr(ev, "attachment_ref", "") or ""
+            )
+            if not artifact_id:
+                continue
+            if read_artifacts >= max_artifacts:
+                break
+            try:
+                data, _meta = self.rt.artifacts.read(artifact_id)
+            except Exception as exc:  # noqa: BLE001 - 产物缺失不阻断修复计划
+                logger.warning(
+                    "repair_artifact_read_failed", artifact=artifact_id, error=str(exc)[:160]
+                )
+                continue
+            read_artifacts += 1
+            html = data.decode("utf-8", errors="ignore")
+            test_ids.extend(re.findall(r'data-testid=["\']([^"\']+)["\']', html))
+        out: list[dict[str, Any]] = []
+        for tid in dict.fromkeys(t.strip() for t in test_ids if t.strip()):
+            out.append(
+                {
+                    "strategy": "test_id",
+                    "value": tid,
+                    "stability_score": 0.85,
+                    "source": "dom_observation",
+                }
+            )
+        return out
+
     def patch_plan(
         self,
         *,
@@ -527,9 +577,31 @@ class RepairService:
 
         candidates = candidates_from_observed(observed_elements or [])
         candidate_source = "observed"
+        observations: dict[str, Any] = {"provided": len(observed_elements or [])}
+        if not candidates and run_id:
+            current_value = ""
+            step = next((s for s in base.steps if s.step_id == step_id), None)
+            if step is not None and step.target is not None:
+                current_value = step.target.value
+            observed = self.observed_elements_from_run(run_id, step_id=None)
+            observations.update(
+                {
+                    "source": "run_dom_artifacts",
+                    "test_ids": len(observed),
+                    "current_value": current_value,
+                }
+            )
+            from traceguard_agents.healing.locator_repair import candidates_from_test_ids
+
+            candidates = candidates_from_test_ids(
+                [str(item.get("value") or "") for item in observed],
+                current_value=current_value,
+            )
+            if candidates:
+                candidate_source = "run_dom"
         if not candidates:
-            candidates = self._profile_candidates(base, step_id)
             candidate_source = "app_profile"
+            candidates = self._profile_candidates(base, step_id)
 
         plan = plan_locator_repair(
             base,
@@ -552,6 +624,7 @@ class RepairService:
             "base_version": base_version,
             "step_id": step_id,
             "candidate_source": candidate_source,
+            "observations": observations,
             "candidates": [c.to_dict() for c in candidates],
             "plan": plan.to_dict(),
             "evidence_refs": refs,

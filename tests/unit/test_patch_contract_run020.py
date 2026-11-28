@@ -178,6 +178,40 @@ def test_step_index_out_of_range_is_rejected() -> None:
     assert result.ok is False
 
 
+def test_coarse_target_patch_is_supported() -> None:
+    """与既有 Repair 应用器同构：steps[N].target 整对象替换。"""
+    base = _tc()
+    contract = PatchContract()
+    changes = [
+        {
+            "path": "steps[2].target",
+            "value": {"strategy": "test_id", "value": "create-submit-v2", "stability_score": 0.85},
+        }
+    ]
+    result = contract.validate(base, changes, evidence_refs=["evd_1"])
+    assert result.ok is True, result.to_dict()
+    candidate = contract.apply(base, changes)
+    assert candidate.steps[2].target.value == "create-submit-v2"
+    assert candidate.steps[2].target.source == "healed"
+
+
+def test_coarse_target_rejects_extra_fields_and_bad_strategy() -> None:
+    base = _tc()
+    contract = PatchContract()
+    extra = contract.validate(
+        base,
+        [{"path": "steps[2].target", "value": {"strategy": "test_id", "value": "x", "css": "#x"}}],
+        evidence_refs=["e"],
+    )
+    assert extra.ok is False
+    bad = contract.validate(
+        base,
+        [{"path": "steps[2].target", "value": {"strategy": "xpath", "value": "//b"}}],
+        evidence_refs=["e"],
+    )
+    assert bad.ok is False
+
+
 def test_validate_after_detects_assertion_deletion() -> None:
     base = _tc()
     candidate = base.model_copy(deep=True)
@@ -233,7 +267,8 @@ def test_locator_repair_picks_best_candidate() -> None:
     )
     assert plan.accepted is True
     assert plan.chosen.value == "create-submit-v2"
-    assert plan.patch_set["changes"][0]["path"] == "steps[2].target.value"
+    assert plan.patch_set["changes"][0]["path"] == "steps[2].target"
+    assert plan.patch_set["changes"][0]["value"]["value"] == "create-submit-v2"
 
 
 def test_locator_repair_rejects_stability_decrease() -> None:

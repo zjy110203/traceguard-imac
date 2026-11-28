@@ -237,3 +237,15 @@ def test_rollback_records_target_reason_operator() -> None:
     rb = result.promotion_record["rollback"]
     assert rb["target_version"] == "tcase_heal:v1"
     assert rb["operator"] == "human:ops" and rb["reason"] == "regression failed"
+
+
+def test_diff_allowed_accepts_indexed_step_paths() -> None:
+    """RUN-020 修复：带下标的真实路径必须命中模板白名单。"""
+    from traceguard_agents.healing.rules import diff_allowed
+
+    assert diff_allowed(
+        [{"path": "steps[3].target", "value": {"strategy": "test_id", "value": "x"}}]
+    )
+    assert diff_allowed([{"path": "steps[3].target.value", "value": "x"}]) is True
+    assert diff_allowed([{"path": "steps[3].value", "value": "x"}]) is True
+    assert diff_allowed([{"path": "assertions[0].expected", "value": {}}]) is False

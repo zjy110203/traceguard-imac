@@ -28,6 +28,7 @@ MAX_CHANGES = 5
 
 #: 允许的路径（完整匹配）。
 ALLOWED_PATH_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(r"^steps\[(\d+)\]\.target$"),
     re.compile(r"^steps\[(\d+)\]\.target\.value$"),
     re.compile(r"^steps\[(\d+)\]\.target\.strategy$"),
     re.compile(r"^steps\[(\d+)\]\.value$"),
@@ -161,6 +162,25 @@ class PatchContract:
         return ContractResult(ok=not violations, violations=violations, warnings=warnings)
 
     def _validate_value(self, base: TestCaseVersion, path: str, value: Any) -> str:
+        match = re.match(r"^steps\[(\d+)\]\.target$", path)
+        if match:
+            idx = int(match.group(1))
+            if idx >= len(base.steps):
+                return f"步骤下标越界：{idx}"
+            if base.steps[idx].target is None:
+                return "该步骤没有 target，不能替换定位器"
+            if not isinstance(value, dict):
+                return "target 必须是 {strategy, value} 对象"
+            extra = set(value) - {"strategy", "value", "source", "stability_score"}
+            if extra:
+                return f"target 含未允许字段：{sorted(extra)}"
+            strategy = str(value.get("strategy") or "")
+            if strategy not in PATCH_ALLOWED_LOCATOR_STRATEGIES:
+                return f"不允许的定位策略：{strategy!r}"
+            locator_value = value.get("value")
+            if not isinstance(locator_value, str) or not locator_value.strip():
+                return "定位值必须是非空字符串"
+            return ""
         match = re.match(r"^steps\[(\d+)\]\.target\.strategy$", path)
         if match:
             if str(value) not in PATCH_ALLOWED_LOCATOR_STRATEGIES:
@@ -210,6 +230,20 @@ class PatchContract:
         return candidate
 
     def _set_path(self, tc: TestCaseVersion, path: str, value: Any) -> None:
+        match = re.match(r"^steps\[(\d+)\]\.target$", path)
+        if match:
+            from traceguard_contracts.models import LocatorSpec
+
+            step = tc.steps[int(match.group(1))]
+            if not isinstance(value, dict):
+                raise ValueError(f"{path}: target 必须是对象")
+            step.target = LocatorSpec(
+                strategy=str(value["strategy"]),  # type: ignore[arg-type]
+                value=str(value["value"]),
+                source="healed",
+                stability_score=value.get("stability_score"),
+            )
+            return
         match = re.match(r"^steps\[(\d+)\]\.target\.(value|strategy)$", path)
         if match:
             step = tc.steps[int(match.group(1))]
