@@ -2,7 +2,7 @@
 
 > 分支：`workbuddy/run019-product-completion`
 > 起始 HEAD：`48cb866`（RUN-020-PREPARATION 回填）
-> 最终 HEAD：`57decf6`
+> 代码交付 HEAD：`57decf6`（其后仅报告回填提交 `b13574c`，无代码变更）
 > 报告口径：**只写实际执行过的结果**。`PASS` / `PARTIAL` / `FAIL` / `BLOCKED` / `NOT_RUN` 严格区分，
 > 0 分母指标显示 `NOT_MEASURED`，负结果照实写。
 
@@ -14,7 +14,7 @@
 |---|---|
 | 分支 | `workbuddy/run019-product-completion`（沿用 RUN-019 交付分支，未切换历史分支） |
 | 起始 HEAD | `48cb866` |
-| 最终 HEAD | `57decf6` |
+| 代码交付 HEAD | `57decf6`（报告回填：`b13574c`） |
 | 工作区 | 全部改动已提交；`git status --porcelain` 为空 |
 | main | 未合并、未改写、未强推 |
 
@@ -284,6 +284,7 @@ base 引用缺失 → exit 2（不静默通过）。
 ## 24. Git 提交列表
 
 ```
+b13574c RUN-020 FINAL: 报告回填最终 HEAD 与差异统计（仅文档）
 57decf6 RUN-020 FINAL: 真实 E2E 闭环 + 最终报告 + 功能状态
 c4b10a2 RUN-020 WP5/WP10: 统一 AI Benchmark + CI 门禁
 dabe6a3 RUN-020 WP3: 多根因诊断裁决层（簇化/独立支持/冲突/弃权/主因排序）
