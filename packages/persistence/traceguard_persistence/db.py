@@ -385,6 +385,68 @@ MIGRATIONS: list[tuple[int, str, list[str]]] = [
             "__CALLABLE__:_seed_admin_guard",
         ],
     ),
+    (
+        15,
+        "run020_llm_call_audit",
+        [
+            "CREATE TABLE IF NOT EXISTS tg_llm_call ("
+            "call_id VARCHAR(80) PRIMARY KEY, "
+            "ts VARCHAR(40) NOT NULL DEFAULT '', "
+            "trace_id VARCHAR(80) NOT NULL DEFAULT '', "
+            "workspace_id VARCHAR(64) NOT NULL DEFAULT 'default', "
+            "provider VARCHAR(40) NOT NULL DEFAULT '', "
+            "provenance VARCHAR(24) NOT NULL DEFAULT '', "
+            "model VARCHAR(80) NOT NULL DEFAULT '', "
+            "agent VARCHAR(40) NOT NULL DEFAULT '', "
+            "task_kind VARCHAR(60) NOT NULL DEFAULT '', "
+            "task_id VARCHAR(80) NOT NULL DEFAULT '', "
+            "run_id VARCHAR(64) NOT NULL DEFAULT '', "
+            "prompt_version VARCHAR(120) NOT NULL DEFAULT '', "
+            "schema_id VARCHAR(60) NOT NULL DEFAULT '', "
+            "input_tokens INTEGER NOT NULL DEFAULT 0, "
+            "output_tokens INTEGER NOT NULL DEFAULT 0, "
+            "latency_ms INTEGER NOT NULL DEFAULT 0, "
+            "request_status VARCHAR(40) NOT NULL DEFAULT '', "
+            "error_kind VARCHAR(40) NOT NULL DEFAULT '', "
+            "retry_count INTEGER NOT NULL DEFAULT 0, "
+            "estimated_cost_usd FLOAT, "
+            "cost_is_estimated INTEGER NOT NULL DEFAULT 1, "
+            "request_fingerprint VARCHAR(64) NOT NULL DEFAULT '', "
+            "validation_status VARCHAR(20) NOT NULL DEFAULT '', "
+            "output_sha256 VARCHAR(64) NOT NULL DEFAULT '', "
+            "output_chars INTEGER NOT NULL DEFAULT 0, "
+            "fallback_reason VARCHAR(120) NOT NULL DEFAULT '')",
+            "CREATE INDEX IF NOT EXISTS ix_tg_llm_call_run ON tg_llm_call (run_id)",
+            "CREATE INDEX IF NOT EXISTS ix_tg_llm_call_ts ON tg_llm_call (ts)",
+            "CREATE INDEX IF NOT EXISTS ix_tg_llm_call_agent ON tg_llm_call (agent, task_kind)",
+            "CREATE INDEX IF NOT EXISTS ix_tg_llm_call_prov ON tg_llm_call (provenance)",
+        ],
+    ),
+    (
+        16,
+        "run020_bench_sample",
+        [
+            "CREATE TABLE IF NOT EXISTS tg_bench_sample ("
+            "sample_id VARCHAR(140) PRIMARY KEY, "
+            "experiment_id VARCHAR(80) NOT NULL, "
+            "suite VARCHAR(40) NOT NULL, "
+            "dataset_id VARCHAR(80) NOT NULL DEFAULT '', "
+            "dataset_version VARCHAR(40) NOT NULL DEFAULT '', "
+            "case_id VARCHAR(120) NOT NULL, "
+            "repeat_index INTEGER NOT NULL DEFAULT 0, "
+            "arm VARCHAR(40) NOT NULL DEFAULT '', "
+            "provenance VARCHAR(24) NOT NULL DEFAULT '', "
+            "predicted_json JSON, expected_json JSON, metrics_json JSON, "
+            "passed INTEGER NOT NULL DEFAULT 0, "
+            "latency_ms INTEGER NOT NULL DEFAULT 0, "
+            "estimated_cost_usd FLOAT, "
+            "created_at VARCHAR(40) NOT NULL DEFAULT '', note TEXT)",
+            "CREATE UNIQUE INDEX IF NOT EXISTS ux_tg_bench_sample_key "
+            "ON tg_bench_sample (experiment_id, case_id, arm, repeat_index)",
+            "CREATE INDEX IF NOT EXISTS ix_tg_bench_sample_suite "
+            "ON tg_bench_sample (suite, dataset_id)",
+        ],
+    ),
 ]
 
 

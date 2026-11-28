@@ -33,6 +33,10 @@ GLOBAL_OBSERVATION_PATHS = {
     "/api/v1/inbox/stats",
     "/api/v1/system/llm/summary",
     "/api/v1/system/browser",
+    # RUN-020 WP1-T6：AI 调用审计是全局运维观测（跨 Workspace 成本/错误率）。
+    "/api/v1/system/ai/summary",
+    "/api/v1/system/ai/calls",
+    "/api/v1/system/ai/providers",
 }
 
 

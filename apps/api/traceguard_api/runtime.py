@@ -51,6 +51,42 @@ class Runtime:
         self._pipeline_lock = threading.Lock()
         self._inline_thread: threading.Thread | None = None
         self._inline_stop = threading.Event()
+        #: RUN-020 WP1：懒加载统一 AI Runtime（未配置 Provider 时为 None）。
+        self._ai_lock = threading.Lock()
+        self._ai_runtime: Any | None = None
+        self._ai_ready = False
+
+    # ------------------------------------------------------------------- ai runtime
+    def ai_runtime(self) -> Any | None:
+        """统一 AI Runtime（懒加载）：未配置 Provider 时返回 None，调用方走规则路径。
+
+        只读配置态；不会因未配置密钥而抛错（避免健康检查失败）。构造失败同样返回 None，
+        但会把原因记录到日志（不打印密钥）。
+        """
+        if self._ai_ready:
+            return self._ai_runtime
+        with self._ai_lock:
+            if self._ai_ready:
+                return self._ai_runtime
+            try:
+                from traceguard_agents.ai.runtime import build_ai_runtime
+
+                self._ai_runtime = build_ai_runtime(
+                    self.settings,
+                    root_dir=os.environ.get("TG_TRACEGUARD_ROOT", "."),
+                    database=self.db,
+                )
+            except Exception as exc:  # noqa: BLE001 - AI 不可用不得影响主体服务
+                logger.warning("ai_runtime_unavailable", error=f"{type(exc).__name__}: {exc}"[:200])
+                self._ai_runtime = None
+            self._ai_ready = True
+            return self._ai_runtime
+
+    def reset_ai_runtime(self) -> None:
+        """配置变更（测试/热更新）后重建。"""
+        with self._ai_lock:
+            self._ai_runtime = None
+            self._ai_ready = False
 
     # ------------------------------------------------------------------ pipeline
     def execution_options(self) -> ExecutionOptions:

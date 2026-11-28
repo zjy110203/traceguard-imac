@@ -33,10 +33,18 @@ logger = get_logger("traceguard.llm")
 class LLMError(Exception):
     """LLM 调用失败，kind 明确分类，调用方据此决定兜底策略。"""
 
-    def __init__(self, kind: str, message: str, status: int | None = None) -> None:
+    def __init__(
+        self,
+        kind: str,
+        message: str,
+        status: int | None = None,
+        retry_after: str | None = None,
+    ) -> None:
         super().__init__(message)
         self.kind = kind  # timeout / rate_limit / server / network / invalid_json / rejected / budget_exhausted / not_configured
         self.status = status
+        #: 服务端 Retry-After 原值（秒或 HTTP-date）；由重试策略解释，不由 Provider 自行 sleep。
+        self.retry_after = retry_after
 
 
 # ------------------------------------------------------------------- usage
@@ -362,9 +370,14 @@ class DeepSeekProvider:
             try:
                 res = self._get_client().post("/chat/completions", json=body)
                 if res.status_code == 429:
-                    raise LLMError("rate_limit", "HTTP 429", 429)
+                    raise LLMError("rate_limit", "HTTP 429", 429, res.headers.get("Retry-After"))
                 if res.status_code >= 500:
-                    raise LLMError("server", f"HTTP {res.status_code}", res.status_code)
+                    raise LLMError(
+                        "server",
+                        f"HTTP {res.status_code}",
+                        res.status_code,
+                        res.headers.get("Retry-After"),
+                    )
                 if res.status_code == 401 or res.status_code == 403:
                     raise LLMError("rejected", f"认证失败 HTTP {res.status_code}", res.status_code)
                 if res.status_code != 200:

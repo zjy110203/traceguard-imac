@@ -93,6 +93,14 @@ class Settings(BaseSettings):
     llm_max_retries: int = 2  # 有限重试（429/5xx/网络错误），不得无限重试
     llm_daily_budget_usd: float = 1.0  # 应用侧预算目标，非平台硬性封顶
     llm_max_calls_per_run: int = 24
+    #: RUN-020 WP1：统一 AI Runtime 的三层预算与并发上限（应用侧准入，非平台配额）。
+    llm_per_call_max_tokens: int = 4000
+    llm_run_max_tokens: int = 60_000
+    llm_max_concurrency: int = 2
+    #: RUN-020 WP2：自然语言需求 → TestCase 候选（false 时端点显式 409，不静默降级）。
+    llm_nl_compiler_enabled: bool = True
+    #: RUN-020 WP4：LLM 修复补丁必须通过 PatchContract（关闭时 LLM 修复建议整体禁用）。
+    llm_repair_contract_required: bool = True
     llm_explorer_enabled: bool = True
     llm_diagnosis_enabled: bool = True
     # RUN-005 WP2：三类扩展（默认保守关闭，显式开启才产生模型调用成本）
