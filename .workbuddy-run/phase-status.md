@@ -1,3 +1,30 @@
+# 阶段状态（RUN-021，2026-12-02）
+
+> 历史（RUN-019 / RUN-020）保留于 `docs/RUN-019-FINAL-REPORT.md`、`docs/RUN-020-FINAL-REPORT.md` 与 git 历史。
+
+| 阶段 | 状态 | 证据 |
+|---|---|---|
+| WP0 基线审计 | PARTIAL | 本地审计完成；`git fetch` 无凭据失败 → BLOCKER（DESIGN §0） |
+| WP1 Ruff format 修复 | PASS | 3 文件 reformat；全仓 check + format --check 全绿 |
+| WP1 SQLite 并发迁移 | PASS | `db.py` 重试修复 + 10 项专项（4 进程 + 10 轮压力） |
+| WP1 全量测试 | PASS（本地） | 1309 passed / 39 skipped（PG 未配置） |
+| WP1 Playwright CI 安装 | BLOCKED | 需 Actions 权限在 CI 侧诊断 |
+| WP2 Plan-then-Act | PASS | `compile_plan` schema + `plan_then_act` mode + 11 项单测 |
+| WP2 真实 Benchmark | PASS | rule 0.9294 / real 0.9011 / plan 0.9294（46 条真 DeepSeek Holdout） |
+| WP2 安全边界 | PASS | schema 拒绝 locator/expected；needs_context 不生成；DRAFT 不自批 |
+| WP3 Diagnosis 真实故障 | PARTIAL | 沿用 RUN-020 真实双根因 E2E；本轮未新增 |
+| WP4 Repair 自动回滚 | PASS | `auto_rollback()` + 5 项专项（含幂等/CAS 冲突人工态） |
+| WP5 Benchmark 升级 | PARTIAL | 新增 plan 臂三臂对照；前端对比视图未做 |
+| WP6 前端 UI/axe | NOT_RUN | 本轮未扩展 Compile 页面验收 |
+| WP7 Reliability 120 分钟 | BLOCKED | 需 workflow_dispatch + Actions 写权限 |
+| WP7 真实 LLM CI | BLOCKED | CI 缺 `DEEPSEEK_API_KEY`；本地真调用 PASS 不替代 |
+| WP7 安全（本轮范围） | PASS | 人工回滚主体校验 + 全量安全回归 |
+| 发布准入 | NO-GO | 关键外部门禁未完成（FINAL §8） |
+
+---
+
+> 以下为历史台账（保留，不删除）。
+
 # 阶段状态（RUN-019 产品完整性，2026-11-27）
 
 | 阶段 | 状态 | 证据 |

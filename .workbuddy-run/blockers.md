@@ -1,3 +1,24 @@
+# 阻塞（RUN-021，2026-12-02）
+
+| 编号 | 事项 | 状态 | 需要谁 / 什么动作 |
+|---|---|---|---|
+| R21-B1 | 远程状态无法刷新 | **BLOCKED（INFRA/ACCESS）** | `git fetch` 报 `could not read Username for 'https://github.com'`，无 `gh` CLI。需维护者配置凭据后 fetch 并核对远程 HEAD / PR / Actions |
+| R21-B2 | PR Gate / Nightly CI 本轮未跑 | **NOT_RUN** | 依赖 B1；推送分支触发，按实际失败 Job 修复 |
+| R21-B3 | Playwright Chromium CI 安装失败（RUN-020 遗留） | **BLOCKED** | 需 CI 环境诊断（版本/缓存/系统依赖）；本地浏览器在 macOS 缓存路径，非 CI 证据 |
+| R21-B4 | PostgreSQL 16 专项 | **NOT_RUN** | 本地无 PG（39 skip）；CI Nightly PG16 job 或提供 `TG_TEST_POSTGRES_URL` |
+| R21-B5 | Reliability Gate 120 分钟 | **BLOCKED（外部权限）** | 需 `workflow_dispatch` + Actions 写权限：`gh workflow run reliability-gate.yml`，9 条硬条件验收 |
+| R21-B6 | 真实 LLM CI | **BLOCKED（SECRET）** | 仓库未配置 `DEEPSEEK_API_KEY`；本地真实调用 46 条 PASS，不冒充 CI |
+| R21-B7 | PR 创建 | **NOT_RUN** | 无 gh/凭据，未授权不创建；分支已本地提交 |
+| R21-B8 | Compile 页面 UI/axe | **NOT_RUN** | 本轮未扩展验收脚本；无外部阻塞，属未完成工作 |
+| R21-B9 | +8 条真实业务 E2E / 5 组故障注入 | **NOT_RUN** | 本轮时间限制；下一轮开发 |
+| R21-B10 | hard 难例 4 条仍失败 | **OPEN（产品能力）** | 关键词/画像映射局限；step_accuracy hard 0.8286，扩展画像同义词与规划标签 |
+
+注：RUN-020 遗留 B-NEW-1（Holdout 弃权率）属诊断引擎设计取舍，本轮未改，沿用历史记录。
+
+---
+
+> 以下为历史台账（保留，不删除）。
+
 # 阻塞（RUN-018-R1，2026-11-27）
 
 | 编号 | 事项 | 状态 |

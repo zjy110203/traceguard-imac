@@ -1,3 +1,42 @@
+# 变更记录（RUN-021，2026-12-02）
+
+> 分支 `workbuddy/run021-intelligence-quality`，基线 `156e72e`。只记实际代码/文档变更。
+
+## 代码变更
+
+| 文件 | 变更 | 验证 |
+|---|---|---|
+| `packages/persistence/traceguard_persistence/db.py` | `_apply_migrations()` 移入 `create_schema()` 重试循环，修复 SQLite 并发迁移瞬时锁冒泡 | 10 项并发迁移专项 + 全量 1309 passed |
+| `packages/agents/traceguard_agents/ai/schemas.py` | 新增 `CompilePlan` / `CompilePlanStep` 严格 Schema（枚举白名单，extra=forbid），注册 `compile_plan` | schema 拒绝 locator/expected 测试 |
+| `packages/agents/traceguard_agents/compiler/nl/pipeline.py` | 新增 `plan_then_act` 模式、`_plan_generation()`、规划白名单常量；规划标签重建 graph，由确定性规则生成步骤 | 11 项单测 + 46 条真实 benchmark |
+| `apps/api/traceguard_api/services/repair_service.py` | 新增 `auto_rollback()` / `_settle_auto_rolled_back()` / `_verify_rollback_restored()` / `_mark_manual_rollback()`；人工 `rollback()` 保持人类主体校验 | 5 项专项，含幂等/CAS 冲突/主体拒绝 |
+| `benchmark/traceguard_benchmark/unified.py` | 新增 `plan` 臂、compiler mode 映射，ARM_COMPILER_MODE | 真 DeepSeek 三臂 benchmark 退出码 0 |
+| `scripts/run020_benchmark.py` | `plan` 臂复用真实 Provider 凭据读取 | 同上 |
+| `benchmark/traceguard_benchmark/{metrics,registry,unified}.py` | Ruff format 修复（PR Gate 失败文件） | format --check 348 files |
+
+## 新增测试
+
+- `tests/unit/test_compiler_plan_then_act_run021.py`（11 项）
+- `tests/integration/test_migration_concurrency_run021.py`（6 项）
+- `tests/integration/test_repair_auto_rollback_run021.py`（5 项）
+
+## 新增文档 / 证据
+
+- `docs/RUN-021-{DESIGN,WORKPACKAGES,WORKLOG,TEST-REPORT,BENCHMARK-REPORT,RELIABILITY-REPORT,SECURITY-REPORT,FINAL-REPORT}.md`
+- `.workbuddy-run/{phase-status,progress,blockers,changes}.md`（本轮口径）
+- `docs/assets/run021-bench/run021-compiler-plan-vs-real-compiler/{result.json,report.md}`（真 DeepSeek 三臂逐样本数据）
+
+## 未做（不记入变更）
+
+- 未合并 main、未推送、未创建 PR、未部署生产；
+- 未删除任何既有模块、测试或历史证据；
+- 未修改 Benchmark Ground Truth / Holdout 数据集；
+- 未关闭任何 lint/format 规则或降低断言强度。
+
+---
+
+> 以下为历史台账（保留，不删除）。
+
 # 变更（RUN-017，2026-11-26 21:55 CST）
 
 - `benchmark/traceguard_benchmark/fault_effect.py`：重写（基线/分类/一致性/清理）。
