@@ -62,6 +62,51 @@ class CompileAdvice(_Strict):
     notes: list[str] = Field(default_factory=list, max_length=12)
 
 
+# RUN-021 WP2：Plan-then-Act。模型只做"意图规划"，不产出 locator / URL / 断言期望值，
+# 由确定性规则层把这些语义绑定到真实页面对象。以下字段全部是可枚举的语义标签，
+# 从结构上杜绝模型编造页面元素。
+COMPILE_SCENARIOS = (
+    "login_success",
+    "login_failure",
+    "create",
+    "list_detail",
+    "form_validation",
+    "generic",
+    "unsupported",
+)
+COMPILE_PAGES = ("login", "projects", "project_new")
+COMPILE_INTENTS = ("navigate", "fill", "click", "submit", "read", "assert", "wait")
+
+
+class CompilePlanStep(_Strict):
+    """语义意图一步：只有动作标签与语义对象名，没有 locator / URL / 业务值。"""
+
+    intent: Literal["navigate", "fill", "click", "submit", "read", "assert", "wait"]
+    semantic_object: str = Field(default="", max_length=80)
+    note: str = Field(default="", max_length=200)
+
+
+class CompilePlan(_Strict):
+    goal: str = Field(default="", max_length=500)
+    scenario: Literal[
+        "login_success",
+        "login_failure",
+        "create",
+        "list_detail",
+        "form_validation",
+        "generic",
+        "unsupported",
+    ]
+    page: Literal["login", "projects", "project_new", ""]
+    steps: list[CompilePlanStep] = Field(default_factory=list, max_length=30)
+    expected_kinds: list[Literal["ui", "business_state", "api", "network", "consistency"]] = Field(
+        default_factory=list, max_length=8
+    )
+    needs_context: list[str] = Field(default_factory=list, max_length=12)
+    conflicts: list[str] = Field(default_factory=list, max_length=12)
+    confidence: float = Field(default=0.0, ge=0.0, le=1.0)
+
+
 class DiagnosisHypothesis(_Strict):
     description: str = Field(min_length=1, max_length=500)
     failure_domain: Literal["API", "NETWORK", "UI", "PERSISTENCE", "LOCATOR", "JS", "TIMEOUT"]
@@ -112,6 +157,7 @@ class ProbePlan(_Strict):
 SCHEMAS: dict[str, type[BaseModel]] = {
     "explorer_plan": ExplorerPlan,
     "compile_advice": CompileAdvice,
+    "compile_plan": CompilePlan,
     "diagnosis_hypotheses": DiagnosisHypotheses,
     "repair_patch_set": RepairPatchSet,
     "probe_plan": ProbePlan,

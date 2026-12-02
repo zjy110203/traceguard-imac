@@ -54,12 +54,13 @@ def _build_runtime(arm: str) -> Any | None:
     os.environ.setdefault("TG_ENVIRONMENT", "local")
     if arm == "fake":
         os.environ["TG_LLM_FAKE"] = "1"
+    # RUN-021 WP2：plan 臂使用真实 Provider 的 Plan-then-Act 模式（与 real 同凭据）。
     os.environ["TG_LLM_PROVIDER"] = "fake" if arm == "fake" else "deepseek"
     from traceguard_core.config import get_settings, reset_settings_cache
 
     reset_settings_cache()
     settings = get_settings()
-    if arm == "real" and not getattr(settings, "deepseek_api_key", ""):
+    if arm in {"real", "plan"} and not getattr(settings, "deepseek_api_key", ""):
         return None
     from traceguard_agents.ai.runtime import build_ai_runtime
 

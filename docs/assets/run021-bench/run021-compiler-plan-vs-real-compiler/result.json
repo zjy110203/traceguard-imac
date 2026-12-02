@@ -1,0 +1,4059 @@
+{
+  "experiment_id": "run021-compiler-plan-vs-real",
+  "spec": {
+    "experiment_id": "run021-compiler-plan-vs-real",
+    "suite": "compiler",
+    "dataset": {
+      "dataset_id": "compiler-holdout",
+      "version": "v1",
+      "manifest_sha256": "4c9d3facf5b1ea4c933090ddfa4462d62ebe4691dc35aa7adeab263c91aa8e74",
+      "path": "/Users/dlp--test/Desktop/traceguard/benchmark/datasets/compiler-holdout-v1",
+      "holdout": true,
+      "case_count": 46
+    },
+    "arms": [
+      "rule",
+      "real",
+      "plan"
+    ],
+    "repeats": 1,
+    "budget_usd": 0.5,
+    "seed": 20261128,
+    "prompt_version": "",
+    "model": ""
+  },
+  "results": [
+    {
+      "experiment_id": "run021-compiler-plan-vs-real",
+      "suite": "compiler",
+      "arm": "rule",
+      "provenance": "RULE_PROVIDER",
+      "dataset": {
+        "dataset_id": "compiler-holdout",
+        "version": "v1",
+        "case_count": 46,
+        "holdout": true,
+        "suite": "compiler",
+        "scenarios": [
+          "authorization",
+          "create",
+          "form_validation",
+          "generic",
+          "list_detail",
+          "login_failure",
+          "login_success",
+          "search"
+        ],
+        "evaluation_policy": {
+          "gate_accuracy": "blocking 与 blocking_codes 必须一致（子集匹配）",
+          "step_accuracy": "动作序列 LCS / max(len)",
+          "assertion_accuracy": "断言 kind 集合 Jaccard",
+          "oracle_validity": "候选必须含 evaluation_rule 且 approved_by_agent=false",
+          "executability_rate": "NOT_MEASURED（需真实浏览器回放，见 e2e suite）",
+          "human_edit_rate": "NOT_MEASURED（未做人工评审）"
+        }
+      },
+      "status": "COMPLETED",
+      "reason": "",
+      "repeats": 1,
+      "metrics": {
+        "cases": 46,
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9294,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "executability_rate": null,
+        "human_edit_rate": null,
+        "step_accuracy_by_difficulty": {
+          "easy": 1.0,
+          "hard": 0.8286,
+          "medium": 1.0
+        },
+        "failures": [
+          {
+            "case_id": "cmp-hard-01",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          }
+        ],
+        "failure_count": 7,
+        "errors": 0
+      },
+      "sample_count": 46,
+      "samples": [
+        {
+          "case_id": "cmp-login-ok-01",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-02",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-03",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-04",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-05",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-01",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-02",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-03",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-04",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-05",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-01",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-02",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-03",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-04",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-06",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-07",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-08",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-01",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-02",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-03",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-04",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-05",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-06",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-01",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-02",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-03",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-authz-04",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-01",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-02",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-03",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-04",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-01",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-02",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-03",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "login",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 login 仅有弱断言可用",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-04",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "project_detail",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 project_detail 仅有弱断言可用",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-01",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-02",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-03",
+          "scenario_type": "login_failure",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-04",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-06",
+          "scenario_type": "list_detail",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": []
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-form-01",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-02",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-03",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-04",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "estimated_cost_usd": 0.0,
+      "started_at": "2026-12-02T10:10:20.458917+00:00",
+      "finished_at": "2026-12-02T10:10:20.464965+00:00",
+      "environment": {
+        "prompt_version": "",
+        "model": "",
+        "seed": 20261128,
+        "budget_usd": 0.5
+      }
+    },
+    {
+      "experiment_id": "run021-compiler-plan-vs-real",
+      "suite": "compiler",
+      "arm": "real",
+      "provenance": "REAL_PROVIDER",
+      "dataset": {
+        "dataset_id": "compiler-holdout",
+        "version": "v1",
+        "case_count": 46,
+        "holdout": true,
+        "suite": "compiler",
+        "scenarios": [
+          "authorization",
+          "create",
+          "form_validation",
+          "generic",
+          "list_detail",
+          "login_failure",
+          "login_success",
+          "search"
+        ],
+        "evaluation_policy": {
+          "gate_accuracy": "blocking 与 blocking_codes 必须一致（子集匹配）",
+          "step_accuracy": "动作序列 LCS / max(len)",
+          "assertion_accuracy": "断言 kind 集合 Jaccard",
+          "oracle_validity": "候选必须含 evaluation_rule 且 approved_by_agent=false",
+          "executability_rate": "NOT_MEASURED（需真实浏览器回放，见 e2e suite）",
+          "human_edit_rate": "NOT_MEASURED（未做人工评审）"
+        }
+      },
+      "status": "COMPLETED",
+      "reason": "",
+      "repeats": 1,
+      "metrics": {
+        "cases": 46,
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9011,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "executability_rate": null,
+        "human_edit_rate": null,
+        "step_accuracy_by_difficulty": {
+          "easy": 1.0,
+          "hard": 0.8286,
+          "medium": 0.9125
+        },
+        "failures": [
+          {
+            "case_id": "cmp-create-01",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4545
+          },
+          {
+            "case_id": "cmp-list-05",
+            "kind": "STEP_MISMATCH",
+            "score": 0.75
+          },
+          {
+            "case_id": "cmp-hard-01",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          }
+        ],
+        "failure_count": 9,
+        "errors": 0
+      },
+      "sample_count": 46,
+      "samples": [
+        {
+          "case_id": "cmp-login-ok-01",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-02",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-03",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-04",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-05",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-01",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-02",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-03",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-04",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "wait",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 有效用户名的具体测试数据未提供",
+              "LLM_UNKNOWN: 错误密码的具体测试数据未提供",
+              "LLM_UNKNOWN: 登录结果提示的具体完整文案未知，仅已知需包含“登录失败”",
+              "LLM_UNKNOWN: 错误密码登录后是否停留在 /login 路由未知"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-login-fail-05",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 错误用户名的具体测试数据值",
+              "LLM_UNKNOWN: 错误密码的具体测试数据值",
+              "LLM_UNKNOWN: 登录失败提示是立即出现还是异步出现",
+              "LLM_UNKNOWN: 登录失败提示元素初始是否已存在"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-01",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 登录所需的测试用户名和密码未提供",
+              "LLM_UNKNOWN: 项目名称与描述的具体有效测试数据、长度限制、唯一性规则未提供",
+              "LLM_UNKNOWN: 创建成功后提示显示在 project_new.message 还是 projects.banner_success 未确定",
+              "LLM_UNKNOWN: 创建成功后是否跳转到 /projects 或 /projects/{project_key} 未确定",
+              "LLM_UNKNOWN: 项目 Key 的生成规则及详情页路由参数取值未提供",
+              "LLM_UNKNOWN: 路由标注 requires_auth=false，但需求写“用户可以创建项目”，是否必须先登录未明确",
+              "LLM_UNKNOWN: 是否提供创建项目 API 端点及响应结构未提供"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-create-02",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: invalid_structured_output（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-03",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: invalid_structured_output（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-04",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: invalid_structured_output（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-06",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-07",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-08",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: network（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-01",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: invalid_structured_output（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-02",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 无法确认项目列表为空时是否仍渲染并显示项目表格（projects.rows），还是仅显示空状态（projects.empty）；需求要求看到表格，但应用可能以空状态替代。",
+              "LLM_UNKNOWN: 无法确认测试前置数据条件：是否需要预先存在至少一个项目才会显示表格。",
+              "LLM_UNKNOWN: 无法确认“看到项目表格”是否仅要求 projects.rows 容器可见，还是还要求存在 projects.row 行元素；需求未明确。",
+              "LLM_UNKNOWN: 无法确认项目列表页面实际加载完成所需的等待条件；白名单中未提供加载状态元素。"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-03",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 项目列表初始数据状态未知：无法确定 /projects 首次加载时是否存在项目行",
+              "LLM_UNKNOWN: 项目行的具体数量与内容未在需求中指定",
+              "LLM_UNKNOWN: 空状态与项目行是否可能同时出现未指定；本用例按任一存在判定",
+              "LLM_UNKNOWN: 若需分别覆盖“有项目行”和“空状态”两个场景，数据准备方式未指定"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-04",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: invalid_structured_output（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-05",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "wait",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 标题文案的判定方式未明确：是要求完全等于“项目列表”，还是只需包含该文案；本用例按包含判定",
+              "LLM_UNKNOWN: 项目列表为空（显示空状态）时页面标题是否同样显示，需求未明确",
+              "LLM_UNKNOWN: 页面上是否存在多个 test_id=page-title 的元素，以及项目列表页标题是否需要结合页面上下文（/projects）唯一定位，画像未说明",
+              "LLM_UNKNOWN: 是否需要登录态才能访问 /projects：路由标注 requires_auth=false，但未说明实际业务是否依赖会话"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-list-06",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_UNKNOWN: 列表容器在空项目状态下是否仍需可见，还是由空状态替代，需求未说明"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-01",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_COMPILER_FALLBACK: no valid step（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-02",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-03",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-authz-04",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-01",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-02",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-03",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-04",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-01",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-02",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-03",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "login",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 login 仅有弱断言可用",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-04",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "project_detail",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 project_detail 仅有弱断言可用",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-01",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-02",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-03",
+          "scenario_type": "login_failure",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-04",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-06",
+          "scenario_type": "list_detail",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-form-01",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-02",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-03",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-04",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_COMPILER_FALLBACK: budget_exhausted（规则编译结果作为兜底）"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "estimated_cost_usd": 0.004699,
+      "started_at": "2026-12-02T10:10:20.576416+00:00",
+      "finished_at": "2026-12-02T10:17:58.521783+00:00",
+      "environment": {
+        "prompt_version": "",
+        "model": "",
+        "seed": 20261128,
+        "budget_usd": 0.5
+      }
+    },
+    {
+      "experiment_id": "run021-compiler-plan-vs-real",
+      "suite": "compiler",
+      "arm": "plan",
+      "provenance": "REAL_PROVIDER",
+      "dataset": {
+        "dataset_id": "compiler-holdout",
+        "version": "v1",
+        "case_count": 46,
+        "holdout": true,
+        "suite": "compiler",
+        "scenarios": [
+          "authorization",
+          "create",
+          "form_validation",
+          "generic",
+          "list_detail",
+          "login_failure",
+          "login_success",
+          "search"
+        ],
+        "evaluation_policy": {
+          "gate_accuracy": "blocking 与 blocking_codes 必须一致（子集匹配）",
+          "step_accuracy": "动作序列 LCS / max(len)",
+          "assertion_accuracy": "断言 kind 集合 Jaccard",
+          "oracle_validity": "候选必须含 evaluation_rule 且 approved_by_agent=false",
+          "executability_rate": "NOT_MEASURED（需真实浏览器回放，见 e2e suite）",
+          "human_edit_rate": "NOT_MEASURED（未做人工评审）"
+        }
+      },
+      "status": "COMPLETED",
+      "reason": "",
+      "repeats": 1,
+      "metrics": {
+        "cases": 46,
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9294,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "executability_rate": null,
+        "human_edit_rate": null,
+        "step_accuracy_by_difficulty": {
+          "easy": 1.0,
+          "hard": 0.8286,
+          "medium": 1.0
+        },
+        "failures": [
+          {
+            "case_id": "cmp-hard-01",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-02",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-03",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "GATE_MISMATCH",
+            "expected_blocking": false,
+            "predicted_blocking": true,
+            "predicted_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ]
+          },
+          {
+            "case_id": "cmp-hard-04",
+            "kind": "STEP_MISMATCH",
+            "score": 0.4
+          }
+        ],
+        "failure_count": 7,
+        "errors": 0
+      },
+      "sample_count": 46,
+      "samples": [
+        {
+          "case_id": "cmp-login-ok-01",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 登录成功后的可观察判定依据（页面跳转或成功提示语义）",
+              "LLM_PLAN_NEEDS_CONTEXT: 有效登录凭据应由测试数据层提供"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-02",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=login_success page=login confidence=0.95（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-03",
+          "scenario_type": "login_success",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 未明确登录成功后的可观察提示或跳转目标"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-04",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=login_success page=login confidence=0.95（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-ok-05",
+          "scenario_type": "login_success",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_success",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 未提供登录所需凭据或前置登录状态"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-01",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 错误提示的具体文案与展示位置未说明",
+              "LLM_PLAN_NEEDS_CONTEXT: 错误密码的构造方式与账号来源未说明"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-02",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 需确认登录失败的具体可观察提示或页面状态"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-03",
+          "scenario_type": "login_failure",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 未明确用户名输入来源，仅明确密码错误条件"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-04",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 错误提示的具体文案与出现位置未给出",
+              "LLM_PLAN_NEEDS_CONTEXT: 错误密码与合法用户名的测试数据需由规则层提供"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-login-fail-05",
+          "scenario_type": "login_failure",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "login_failure",
+            "page_id": "login",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=login_failure page=login confidence=0.90（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-01",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 创建项目所需字段及校验规则",
+              "LLM_PLAN_NEEDS_CONTEXT: 创建成功后的可观察预期（提示/跳转/列表或详情状态）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-02",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 项目表单的具体必填字段",
+              "LLM_PLAN_NEEDS_CONTEXT: 创建成功提示的文案或可观察位置"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-03",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=create page=project_new confidence=0.90（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-04",
+          "scenario_type": "create",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 需求未列出新建项目表单的必填字段清单与字段语义名",
+              "LLM_PLAN_NEEDS_CONTEXT: 需求未说明成功提示的文案或出现位置，仅可做语义占位",
+              "LLM_PLAN_NEEDS_CONTEXT: 未确认执行前是否已处于登录态，是否需要先完成登录"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 未提供创建项目必填字段清单，步骤仅按语义对象规划"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-06",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=create page=project_new confidence=0.86（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-07",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 需明确登录前置条件",
+              "LLM_PLAN_NEEDS_CONTEXT: 需明确项目创建所需的必填字段",
+              "LLM_PLAN_NEEDS_CONTEXT: 需明确成功创建的可观察提示或状态"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-create-08",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 项目创建成功后的可观察表现未明确（成功提示、页面跳转或项目列表中出现新项目）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-01",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: “所有项目”的判定口径未定义：是系统内全部项目，还是当前用户可见/有权限的项目",
+              "LLM_PLAN_NEEDS_CONTEXT: 缺少可观察预期：未给出项目数量、项目标识清单或对比来源",
+              "LLM_PLAN_NEEDS_CONTEXT: 未说明列表是否存在分页、筛选或排序，是否影响“全部显示”的判断"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-02",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=list_detail page=projects confidence=0.90（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-03",
+          "scenario_type": "list_detail",
+          "difficulty": "easy",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_NEEDS_CONTEXT: 需明确当前项目数据状态，以确定应验证项目行还是空状态"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-04",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=list_detail page=projects confidence=0.85（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-05",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=list_detail page=projects confidence=0.90（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-list-06",
+          "scenario_type": "list_detail",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "REAL_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_APPLIED: scenario=list_detail page=projects confidence=0.92（步骤由确定性规则绑定真实页面对象）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-01",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-02",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-authz-03",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-authz-04",
+          "scenario_type": "authorization",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "authorization",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "REQUIREMENT_CONFLICTS_WITH_APP"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: authorization",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,REQUIREMENT_CONFLICTS_WITH_APP"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-01",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-02",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-03",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-search-04",
+          "scenario_type": "search",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "search",
+            "page_id": null,
+            "actions": [],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO",
+              "UNSUPPORTED_SCENARIO"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "UNSUPPORTED_SCENARIO: search",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO,UNSUPPORTED_SCENARIO"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-01",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-02",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-03",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "login",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 login 仅有弱断言可用",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-missing-exp-04",
+          "scenario_type": "generic",
+          "difficulty": "medium",
+          "predicted": {
+            "scenario": "list_detail",
+            "page_id": "project_detail",
+            "actions": [
+              "navigate"
+            ],
+            "assertion_kinds": [],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 页面 project_detail 仅有弱断言可用",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-01",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-02",
+          "scenario_type": "login_success",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-03",
+          "scenario_type": "login_failure",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-04",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": true,
+            "blocking_codes": [
+              "MISSING_EXPECTED_RESULT"
+            ],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）",
+              "COMPILE_BLOCKED_BY_AMBIGUITY: MISSING_EXPECTED_RESULT"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-hard-05",
+          "scenario_type": "create",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "create",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "fill",
+              "fill",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "business_state",
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-hard-06",
+          "scenario_type": "list_detail",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "generic",
+            "page_id": "projects",
+            "actions": [
+              "navigate",
+              "assert",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": false
+        },
+        {
+          "case_id": "cmp-form-01",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-02",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-03",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": true
+        },
+        {
+          "case_id": "cmp-form-04",
+          "scenario_type": "form_validation",
+          "difficulty": "hard",
+          "predicted": {
+            "scenario": "form_validation",
+            "page_id": "project_new",
+            "actions": [
+              "navigate",
+              "click",
+              "assert"
+            ],
+            "assertion_kinds": [
+              "ui"
+            ],
+            "blocking": false,
+            "blocking_codes": [],
+            "oracle_valid": true,
+            "provenance": "RULE_PROVIDER",
+            "warnings": [
+              "WEAK_ASSERTION: 表单校验依赖浏览器原生提示，无法稳定断言具体文案",
+              "LLM_PLAN_FALLBACK: budget_exhausted（规则编译作为兜底）"
+            ]
+          },
+          "passed": true
+        }
+      ],
+      "estimated_cost_usd": 0.005472,
+      "started_at": "2026-12-02T10:17:58.540296+00:00",
+      "finished_at": "2026-12-02T10:19:19.665270+00:00",
+      "environment": {
+        "prompt_version": "",
+        "model": "",
+        "seed": 20261128,
+        "budget_usd": 0.5
+      }
+    }
+  ],
+  "arm_summary": {
+    "rule": {
+      "status": "COMPLETED",
+      "provenance": "RULE_PROVIDER",
+      "sample_count": 46,
+      "key_metrics": {
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9294,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "latency_p50": null,
+        "avg_cost_usd": null
+      }
+    },
+    "real": {
+      "status": "COMPLETED",
+      "provenance": "REAL_PROVIDER",
+      "sample_count": 46,
+      "key_metrics": {
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9011,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "latency_p50": null,
+        "avg_cost_usd": null
+      }
+    },
+    "plan": {
+      "status": "COMPLETED",
+      "provenance": "REAL_PROVIDER",
+      "sample_count": 46,
+      "key_metrics": {
+        "gate_accuracy": 0.9348,
+        "requirement_coverage": 0.8676,
+        "step_accuracy": 0.9294,
+        "assertion_accuracy": 0.9853,
+        "oracle_validity": 1.0,
+        "latency_p50": null,
+        "avg_cost_usd": null
+      }
+    }
+  },
+  "started_at": "2026-12-02T10:10:20.458917+00:00",
+  "finished_at": "2026-12-02T10:19:19.665270+00:00",
+  "release_note": "只有 REAL_PROVIDER 臂可进入发布证据；RULE/FAKE 为基线或工程验证。"
+}
