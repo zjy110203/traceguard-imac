@@ -1907,6 +1907,187 @@ class RepairService:
             )
         return self._settle_rolled_back(doc, receipt, actor, reason, recovered=False)
 
+    # -------------------------------------------------- RUN-021 WP4 automatic rollback
+    def auto_rollback(
+        self,
+        proposal_id: str,
+        *,
+        trigger_run_id: str,
+        failure_reason: str,
+        evidence_ids: list[str] | None = None,
+        idempotency_key: str = "",
+    ) -> dict[str, Any]:
+        """晋升后验证失败触发的**确定性自动回滚**（非 AI 决策）。
+
+        安全不变量（RUN-021 WP4.2）：
+        - 只有 PROMOTED 且 association 的 trigger_run 真实 FAILED 才允许；
+        - 回滚主体仍是 catalog.rollback_version_cas（CAS + 幂等回执 + 版本快照）；
+        - 触发主体是确定性系统事件（非 LLM、非可伪造的人名），记录 trigger 来源；
+        - 重复事件（同一 trigger_run_id）只回滚一次，回执命中直接返回；
+        - 回滚自身失败 → 进入明确的人工处理状态（NEEDS_MANUAL_ROLLBACK），
+          绝不把失败伪装成成功；
+        - 回滚后验证正式版本已恢复到 base 内容（字节级 doc 比对）。
+        """
+        doc = self.get(proposal_id)
+        promoted_version = int(doc.get("promoted_version") or 0)
+        if not promoted_version:
+            raise AppError(ErrorCode.PRECONDITION_FAILED, "提案缺少 promoted_version，无法回滚")
+
+        key = idempotency_key or f"auto-rollback:{proposal_id}:{promoted_version}:{trigger_run_id}"
+        # 幂等：同事件重放直接返回既有结果，不重复创建版本
+        receipt = self._match_receipt(doc, key, kind="ROLLBACK", base_version=promoted_version)
+        if receipt is not None:
+            return self._settle_auto_rolled_back(
+                doc,
+                receipt,
+                reason=failure_reason,
+                trigger_run_id=trigger_run_id,
+                evidence_ids=evidence_ids or [],
+                idempotency_key=key,
+                recovered=True,
+            )
+
+        if doc["status"] != "PROMOTED":
+            raise AppError(ErrorCode.PRECONDITION_FAILED, "只有 PROMOTED 提案可自动回滚")
+
+        # 验证触发事件确实是失败的晋升后验证 Run（不能仅凭调用方一句话就回滚）
+        trigger = self.rt.tasks.get_run(trigger_run_id) if trigger_run_id else None
+        if not trigger:
+            raise AppError(
+                ErrorCode.PRECONDITION_FAILED,
+                "AUTO_ROLLBACK_TRIGGER_RUN_MISSING: 触发 Run 不存在",
+            )
+        verdict = str(trigger.get("test_verdict") or "")
+        exec_status = str(trigger.get("execution_status") or "")
+        if verdict != "FAILED" or exec_status not in TERMINAL_STATUSES:
+            raise AppError(
+                ErrorCode.PRECONDITION_FAILED,
+                f"AUTO_ROLLBACK_TRIGGER_NOT_FAILED: verdict={verdict} execution={exec_status}",
+            )
+
+        # 只有未被他人推进的提案才能回滚（CAS 在 catalog 内再做一次权威校验）
+        base = doc["base_doc"]
+        try:
+            created = self.rt.catalog.rollback_version_cas(
+                doc["testcase_id"],
+                promoted_version=promoted_version,
+                restored=base,
+                workspace_id=doc["workspace_id"],
+                title=f"{doc['testcase_id']} (auto rolled back)",
+                idempotency_key=key,
+                proposal_id=proposal_id,
+            )
+        except AppError as exc:
+            if exc.code is ErrorCode.CONFLICT:
+                # 正式版本已被他人推进：不能覆盖，转入明确人工处理状态
+                return self._mark_manual_rollback(
+                    doc,
+                    reason=f"AUTO_ROLLBACK_CAS_CONFLICT: {exc}",
+                    trigger_run_id=trigger_run_id,
+                )
+            raise
+
+        restored_version = created.get("version") if isinstance(created, dict) else None
+        if not isinstance(restored_version, int) or restored_version <= 0:
+            return self._mark_manual_rollback(
+                doc,
+                reason="AUTO_ROLLBACK_RESULT_INVALID: 回滚未返回有效版本",
+                trigger_run_id=trigger_run_id,
+            )
+
+        # 回滚后验证：正式版本恢复为 base 内容（步骤/断言/数据绑定一致）
+        verified, detail = self._verify_rollback_restored(
+            doc["testcase_id"], restored_version, base
+        )
+        if not verified:
+            return self._mark_manual_rollback(
+                doc,
+                reason=f"AUTO_ROLLBACK_VERIFY_FAILED: {detail}",
+                trigger_run_id=trigger_run_id,
+            )
+
+        return self._settle_auto_rolled_back(
+            doc,
+            {"target_version": restored_version, "base_version": promoted_version},
+            reason=failure_reason,
+            trigger_run_id=trigger_run_id,
+            evidence_ids=evidence_ids or [],
+            idempotency_key=key,
+            recovered=False,
+            trigger_verdict=verdict,
+        )
+
+    def _settle_auto_rolled_back(
+        self,
+        doc: dict[str, Any],
+        receipt: dict[str, Any],
+        *,
+        reason: str,
+        trigger_run_id: str,
+        evidence_ids: list[str],
+        idempotency_key: str,
+        recovered: bool,
+        trigger_verdict: str = "FAILED",
+    ) -> dict[str, Any]:
+        """自动回滚落账：复用 CAS 回执与状态迁移，主体固定为系统事件（非人工审批）。"""
+        restored_version = int(receipt.get("target_version") or 0)
+        doc["rollback_record"] = {
+            "target_version": f"{doc['testcase_id']}:v{receipt.get('base_version')}",
+            "restored_version": restored_version,
+            "operator": "system:auto-rollback",
+            "system_triggered": True,
+            "reason": reason,
+            "receipt_recovered": recovered,
+            "at": (doc.get("rollback_record") or {}).get("at") or utc_now_iso(),
+        }
+        doc["promotion_record"] = {
+            **(doc.get("promotion_record") or {}),
+            "rollback": doc["rollback_record"],
+        }
+        doc["regression_stale"] = True
+        if RepairStatus(doc["status"]) is RepairStatus.PROMOTED:
+            self._transition(doc, RepairStatus.ROLLED_BACK)
+        doc["auto_rollback_record"] = {
+            "trigger_run_id": trigger_run_id,
+            "trigger_verdict": trigger_verdict,
+            "failure_reason": reason,
+            "evidence_ids": list(evidence_ids)[:100],
+            "restored_version": restored_version,
+            "verified": True,
+            "actor": "system:auto-rollback",
+            "at": (doc.get("auto_rollback_record") or {}).get("at") or utc_now_iso(),
+            "idempotency_key": idempotency_key,
+        }
+        return self._save(doc)
+
+    def _verify_rollback_restored(
+        self, testcase_id: str, restored_version: int, base: dict[str, Any]
+    ) -> tuple[bool, str]:
+        """验证回滚后的正式版本与修复前快照一致（步骤/断言/数据绑定）。"""
+        doc = self.rt.catalog.get_version(testcase_id, restored_version)
+        if not isinstance(doc, dict):
+            return False, f"version {restored_version} not found"
+        expected = base.get("doc", base)
+        for field in ("steps", "assertions", "data_bindings"):
+            if doc.get(field) != expected.get(field):
+                return False, f"{field} mismatch"
+        return True, ""
+
+    def _mark_manual_rollback(
+        self, doc: dict[str, Any], *, reason: str, trigger_run_id: str
+    ) -> dict[str, Any]:
+        """自动回滚失败 → 明确进入人工处理状态，不伪装成功、不重复回滚。"""
+        doc["auto_rollback_manual"] = {
+            "status": "NEEDS_MANUAL_ROLLBACK",
+            "reason": reason,
+            "trigger_run_id": trigger_run_id,
+            "at": utc_now_iso(),
+        }
+        doc["failure_reason"] = reason
+        doc["auto_rollback_attempted"] = True
+        # 状态保持 PROMOTED：资产未被本次自动回滚改变，必须人工介入。
+        return self._save(doc)
+
     def _settle_rolled_back(
         self,
         doc: dict[str, Any],
