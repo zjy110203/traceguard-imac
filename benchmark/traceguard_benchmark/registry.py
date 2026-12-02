@@ -125,9 +125,7 @@ def load_dataset(path: str | Path, *, suite: str = "") -> Dataset:
         )
     mismatched = [cid for cid, digest in case_hashes.items() if expected_hashes[cid] != digest]
     if mismatched:
-        raise DatasetIntegrityError(
-            "DATASET_TAMPERED", details={"cases": mismatched[:10]}
-        )
+        raise DatasetIntegrityError("DATASET_TAMPERED", details={"cases": mismatched[:10]})
     meta = {
         "dataset_id": manifest.get("dataset_id"),
         "version": manifest.get("version"),
@@ -137,8 +135,8 @@ def load_dataset(path: str | Path, *, suite: str = "") -> Dataset:
     digest = compute_manifest_digest(case_hashes, meta)
     if digest != manifest.get("manifest_sha256"):
         raise DatasetIntegrityError(
-            "MANIFEST_DIGEST_MISMATCH", details={"expected": manifest.get("manifest_sha256"),
-                                                  "actual": digest}
+            "MANIFEST_DIGEST_MISMATCH",
+            details={"expected": manifest.get("manifest_sha256"), "actual": digest},
         )
     ref = DatasetRef(
         dataset_id=str(manifest.get("dataset_id") or ""),

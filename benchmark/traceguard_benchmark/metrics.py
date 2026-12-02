@@ -99,9 +99,7 @@ def compiler_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         )
         step_scores.append(step)
         if step is not None and step < 0.8:
-            failures.append(
-                {"case_id": r.get("case_id"), "kind": "STEP_MISMATCH", "score": step}
-            )
+            failures.append({"case_id": r.get("case_id"), "kind": "STEP_MISMATCH", "score": step})
         assertion = jaccard(
             list(expected.get("assertion_kinds") or []),
             list(predicted.get("assertion_kinds") or []),
@@ -125,9 +123,7 @@ def compiler_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
         "oracle_validity": mean(oracle_ok),
         "executability_rate": None,  # 需要真实浏览器回放，见 e2e suite
         "human_edit_rate": None,  # 需要人工审核 diff，未评审时为 NOT_MEASURED
-        "step_accuracy_by_difficulty": {
-            k: mean(v) for k, v in sorted(by_difficulty.items())
-        },
+        "step_accuracy_by_difficulty": {k: mean(v) for k, v in sorted(by_difficulty.items())},
         "failures": failures[:50],
         "failure_count": len(failures),
     }
@@ -171,22 +167,24 @@ def diagnosis_metrics(
             else round(2 * precision * recall / (precision + recall), 4)
         )
         per_label[label] = {
-            "tp": tp, "fp": fp, "fn": fn, "tn": tn,
-            "precision": precision, "recall": recall, "f1": f1,
+            "tp": tp,
+            "fp": fp,
+            "fn": fn,
+            "tn": tn,
+            "precision": precision,
+            "recall": recall,
+            "f1": f1,
         }
 
     primary_hits = [
         1
         for r in results
         if (r.get("expected") or {}).get("primary")
-        and (r.get("expected") or {}).get("primary")
-        == (r.get("predicted") or {}).get("primary")
+        and (r.get("expected") or {}).get("primary") == (r.get("predicted") or {}).get("primary")
     ]
     expected_positive = [r for r in results if (r.get("expected") or {}).get("root_causes")]
     abstained_expected_positive = [
-        r
-        for r in expected_positive
-        if (r.get("predicted") or {}).get("abstained")
+        r for r in expected_positive if (r.get("predicted") or {}).get("abstained")
     ]
     false_pass = [
         r
@@ -222,30 +220,20 @@ def diagnosis_metrics(
 
 def repair_metrics(results: list[dict[str, Any]]) -> dict[str, Any]:
     """results[i] = {case_id, expected:{accepted,value}, predicted:{accepted,chosen}}"""
-    applicable = [
-        r for r in results if (r.get("expected") or {}).get("accepted") is True
-    ]
+    applicable = [r for r in results if (r.get("expected") or {}).get("accepted") is True]
     predicted_accept = [r for r in results if (r.get("predicted") or {}).get("accepted")]
     correct = [
         r
         for r in results
         if (r.get("predicted") or {}).get("accepted")
-        and (
-            (r.get("predicted") or {}).get("chosen")
-            == (r.get("expected") or {}).get("value")
-        )
+        and ((r.get("predicted") or {}).get("chosen") == (r.get("expected") or {}).get("value"))
     ]
-    missed = [
-        r
-        for r in applicable
-        if not (r.get("predicted") or {}).get("accepted")
-    ]
+    missed = [r for r in applicable if not (r.get("predicted") or {}).get("accepted")]
     wrong = [
         r
         for r in predicted_accept
         if not (r.get("expected") or {}).get("accepted")
-        or (r.get("predicted") or {}).get("chosen")
-        != (r.get("expected") or {}).get("value")
+        or (r.get("predicted") or {}).get("chosen") != (r.get("expected") or {}).get("value")
     ]
     return {
         "cases": len(results),

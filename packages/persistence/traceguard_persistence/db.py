@@ -106,15 +106,21 @@ class Database:
             if self._schema_ready:
                 return
             last_error: Exception | None = None
-            # 并发启动（API + N 个 Worker）时会同时建表：既可能撞"已存在"，
-            # 也可能撞 SQLite 的 DDL 排他锁（database is locked）。两类都重试，
-            # 退避采用指数形式，避免 CI 慢盘上 6 次×50ms 不够用。
+            # 并发启动（API + N 个 Worker）时会同时建表与迁移：既可能撞"已存在"，
+            # 也可能撞 SQLite 的 DDL 排他锁（database is locked）。两类都重试。
+            #
+            # RUN-021 WP1.3：此前 _apply_migrations() 在重试循环之外，迁移 DDL /
+            # 版本 INSERT 遇到瞬时锁竞争会直接冒泡，导致多 Worker 同启偶发失败。
+            # create_all 与 _apply_migrations 都是幂等的，作为一个整体重试是安全的：
+            # 任一步遇到可重试错误都从头重来，退避采用指数形式，避免 CI 慢盘上
+            # 固定短退避不够用（不依赖增加 sleep 次数掩盖问题）。
             for attempt in range(8):
                 try:
                     Base.metadata.create_all(self.engine)
+                    _apply_migrations(self)
                     last_error = None
                     break
-                except Exception as exc:  # noqa: BLE001 - 并发建表的重复 DDL/锁竞争
+                except Exception as exc:  # noqa: BLE001 - 并发建表/迁移的重复 DDL/锁竞争
                     retryable = _is_duplicate_ddl_error(exc) or _is_transient_lock_error(exc)
                     if not retryable or attempt == 7:
                         raise
@@ -122,7 +128,6 @@ class Database:
                     time.sleep(min(0.1 * (2**attempt), 2.0))
             if last_error is not None:  # pragma: no cover - 重试耗尽才会到这里
                 raise last_error
-            _apply_migrations(self)
             self._schema_ready = True
 
     def dispose(self) -> None:
